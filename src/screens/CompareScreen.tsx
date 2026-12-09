@@ -61,7 +61,7 @@ export function CompareScreen({ initialScenarioId }: CompareScreenProps) {
           <div className="panel-heading"><div><p className="eyebrow">QRShield</p><h2>{selected.scenario.id} · {selected.scenario.title}</h2></div></div>
           <PaymentCard payload={selected.payload} />
           <VerdictPanel assessment={selected.assessment} />
-          {selected.scenario.knownLimitation && <div className="limitation-alert"><strong>Known limitation:</strong> Exact trusted-address copies are rated Safe.</div>}
+          {selected.scenario.knownLimitation && <div className="limitation-alert"><strong>Known limitation:</strong> Exact trusted-address copies may still show 'No indicators detected'.</div>}
         </article>
       </section>
     </section>

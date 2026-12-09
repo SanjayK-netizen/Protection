@@ -21,7 +21,7 @@
  * 7. Urgency wording in the note.
  *
  * Verdict:
- * 0 rules            => No risk indicators detected (not verified as safe)
+ * 0 rules            => No indicators detected (recipient is not verified)
  * 1 rule (not 4 or 6)=> Check first
  * 2+ rules, or 4 / 6 => Risky
  *
@@ -37,8 +37,8 @@ import {
 } from '../config';
 import defaultKnownHandles from '../data/knownHandles.json';
 
-export type Verdict = 'Safe' | 'Check first' | 'Risky';
-export const NO_RISK_VERDICT_LABEL = 'No risk indicators detected (not verified as safe)';
+export const NO_RISK_VERDICT_LABEL = 'No indicators detected';
+export type Verdict = typeof NO_RISK_VERDICT_LABEL | 'Check first' | 'Risky';
 export type { UserContext };
 
 export interface TriggeredRule {
@@ -400,7 +400,7 @@ export function evaluateRisk(
   let verdict: Verdict;
 
   if (triggeredRules.length === 0) {
-    verdict = 'Safe';
+    verdict = NO_RISK_VERDICT_LABEL;
   } else if (hasHighRiskRule || triggeredRules.length >= 2) {
     verdict = 'Risky';
   } else {
@@ -408,8 +408,8 @@ export function evaluateRisk(
   }
 
   const recommendedCheck =
-    verdict === 'Safe'
-      ? 'No configured risk indicators were detected. This does not verify the recipient or prove that this QR code is original. Confirm the payee independently.'
+    verdict === NO_RISK_VERDICT_LABEL
+      ? 'Before paying, confirm the recipient and amount independently through a trusted channel. QRShield does not verify the recipient or prove that this QR code is original.'
       : verdict === 'Check first'
         ? 'Some risk indicators were found. Verify the recipient and payment details independently before paying.'
         : 'Several or serious risk indicators were found. Do not pay until you have independently verified the recipient and payment details.';

@@ -15,7 +15,8 @@ describe('Phase 3 fixed scenario and engine expectations', () => {
       'Risky', 'Risky', 'Risky', 'Risky', 'Check first', NO_RISK_VERDICT_LABEL,
     ]);
     expect(summary.results.map(result => result.assessment.verdict)).toEqual([
-      'Safe', 'Safe', 'Safe', 'Safe', 'Risky', 'Risky', 'Risky', 'Risky', 'Check first', 'Safe',
+      NO_RISK_VERDICT_LABEL, NO_RISK_VERDICT_LABEL, NO_RISK_VERDICT_LABEL, NO_RISK_VERDICT_LABEL,
+      'Risky', 'Risky', 'Risky', 'Risky', 'Check first', NO_RISK_VERDICT_LABEL,
     ]);
   });
 
@@ -45,7 +46,7 @@ describe('Phase 3 fixed scenario and engine expectations', () => {
     const result = summarizeScenarios().results.find(item => item.scenario.id === 'SCEN-10');
     expect(result?.scenario.groundTruth).toBe('risky');
     expect(result?.scenario.knownLimitation).toBe(true);
-    expect(result?.assessment.verdict).toBe('Safe');
+    expect(result?.assessment.verdict).toBe(NO_RISK_VERDICT_LABEL);
     expect(result?.expectedVerdict).toBe(NO_RISK_VERDICT_LABEL);
     expect(result?.outcome).toBe('Known limitation');
   });

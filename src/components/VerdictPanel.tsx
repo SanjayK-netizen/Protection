@@ -1,4 +1,4 @@
-import type { RiskAssessment } from '../lib/riskRules';
+import { NO_RISK_VERDICT_LABEL, type RiskAssessment } from '../lib/riskRules';
 import { VerdictBadge } from './VerdictBadge';
 
 interface VerdictPanelProps {
@@ -6,7 +6,7 @@ interface VerdictPanelProps {
 }
 
 function verdictClass(verdict: RiskAssessment['verdict']): string {
-  if (verdict === 'Safe') return 'verdict-safe';
+  if (verdict === NO_RISK_VERDICT_LABEL) return 'verdict-safe';
   if (verdict === 'Risky') return 'verdict-risky';
   return 'verdict-check';
 }

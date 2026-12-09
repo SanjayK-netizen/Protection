@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createHistoryStore, HISTORY_LIMIT, HistoryRecord, StorageLike } from '../src/lib/history';
+import { NO_RISK_VERDICT_LABEL } from '../src/lib/riskRules';
 
 class MemoryStorage implements StorageLike {
   values = new Map<string, string>();
@@ -23,7 +24,7 @@ function record(index = 1): HistoryRecord {
     session_id: '',
     timestamp: '2026-01-01T00:00:00.000Z',
     context: 'general',
-    engine_verdict: 'Safe',
+    engine_verdict: NO_RISK_VERDICT_LABEL,
     triggered_rules: [],
     consent_given: null,
   };
@@ -53,6 +54,17 @@ describe('Local history store', () => {
     storage.setItem('qrshield.phase3.history.v1', JSON.stringify([record(), { mode: 'wrong' }]));
     const store = createHistoryStore(storage);
     expect(store.getSnapshot()).toHaveLength(1);
+  });
+
+  it('migrates the legacy Safe verdict when loading existing history', () => {
+    const storage = new MemoryStorage();
+    storage.setItem(
+      'qrshield.phase3.history.v1',
+      JSON.stringify([{ ...record(), engine_verdict: 'Safe' }])
+    );
+
+    const store = createHistoryStore(storage);
+    expect(store.getSnapshot()[0].engine_verdict).toBe(NO_RISK_VERDICT_LABEL);
   });
 
   it('clears records from memory and storage', () => {

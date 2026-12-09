@@ -66,7 +66,7 @@ export function expectedVerdictFor(scenario: Scenario): ScenarioExpectedVerdict 
 }
 
 function engineVerdictFor(expectedVerdict: ScenarioExpectedVerdict): Verdict {
-  return expectedVerdict === NO_RISK_VERDICT_LABEL ? 'Safe' : expectedVerdict;
+  return expectedVerdict;
 }
 
 export function assessScenario(

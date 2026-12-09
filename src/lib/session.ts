@@ -1,6 +1,6 @@
 import type { ParticipantMode } from './assessment';
 import type { Scenario } from './scenarios';
-import type { Verdict } from './riskRules';
+import { NO_RISK_VERDICT_LABEL, type Verdict } from './riskRules';
 import type { HistoryRecord } from './history';
 
 export type Decision = 'Pay' | "Don't pay" | 'Verify first';
@@ -82,7 +82,7 @@ export function followedRecommendation(
   mode: ParticipantMode
 ): boolean | null {
   if (mode === 'baseline' || verdict === undefined) return null;
-  return verdict === 'Safe'
+  return verdict === NO_RISK_VERDICT_LABEL
     ? decision === 'Pay'
     : decision !== 'Pay';
 }

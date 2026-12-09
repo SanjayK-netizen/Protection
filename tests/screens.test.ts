@@ -42,8 +42,11 @@ describe('QRShield screens', () => {
     );
     const markup = renderToStaticMarkup(createElement(VerdictPanel, { assessment }));
 
-    expect(markup).toContain('No risk indicators detected (not verified as safe)');
+    expect(markup).toContain('No indicators detected');
     expect(markup).not.toContain('SAFE');
+    expect(markup).toContain(
+      'Before paying, confirm the recipient and amount independently through a trusted channel.'
+    );
     expect(markup).toContain('cannot confirm that a QR code is original');
   });
 });

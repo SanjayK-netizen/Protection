@@ -3,6 +3,7 @@ import { createSessionPlan, followedRecommendation, isValidParticipantCode, scor
 import { parseHash, formatHash } from '../src/lib/routing';
 import { SCENARIOS } from '../src/lib/scenarios';
 import { makeDecisionRecord } from '../src/lib/session';
+import { NO_RISK_VERDICT_LABEL } from '../src/lib/riskRules';
 
 describe('Session plan and participant code', () => {
   it('creates twenty trials with every scenario once per mode and respects mode order', () => {
@@ -35,7 +36,7 @@ describe('Decision scoring and route parsing', () => {
     expect(scoreDecision('risky', "Don't pay")).toBe(true);
     expect(scoreDecision('risky', 'Verify first')).toBe(true);
     expect(scoreDecision('risky', 'Pay')).toBe(false);
-    expect(followedRecommendation('Safe', 'Pay', 'qrshield')).toBe(true);
+    expect(followedRecommendation(NO_RISK_VERDICT_LABEL, 'Pay', 'qrshield')).toBe(true);
     expect(followedRecommendation('Risky', 'Verify first', 'qrshield')).toBe(true);
     expect(followedRecommendation('Check first', 'Pay', 'qrshield')).toBe(false);
     expect(followedRecommendation(undefined, 'Pay', 'baseline')).toBeNull();

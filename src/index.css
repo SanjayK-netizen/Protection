@@ -342,8 +342,15 @@ textarea:focus-visible {
 
 .recommended-check {
   margin-top: 0.9rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.8rem;
+  border-left: 4px solid var(--status-warn);
+  border-radius: 0.35rem;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 650;
+}
+
+.recommended-check strong {
+  color: #fcd34d;
 }
 
 .explanation-label {

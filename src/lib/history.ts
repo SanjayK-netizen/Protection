@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type { UserContext } from '../config';
-import type { Verdict } from './riskRules';
+import { NO_RISK_VERDICT_LABEL, type Verdict } from './riskRules';
 
 type ParticipantMode = 'baseline' | 'qrshield';
 type Decision = 'Pay' | "Don't pay" | 'Verify first';
@@ -39,7 +39,7 @@ type HistoryStore = ReturnType<typeof createHistoryStore>;
 const VALID_MODES = new Set(['baseline', 'qrshield']);
 const VALID_DECISIONS = new Set(['Pay', "Don't pay", 'Verify first']);
 const VALID_CONTEXTS = new Set(['student', 'employee', 'shop_customer', 'merchant', 'general']);
-const VALID_VERDICTS = new Set(['Safe', 'Check first', 'Risky']);
+const VALID_VERDICTS = new Set([NO_RISK_VERDICT_LABEL, 'Safe', 'Check first', 'Risky']);
 const EMPTY_HISTORY: HistoryRecord[] = [];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -106,7 +106,9 @@ export function validateHistoryRecord(value: unknown): HistoryRecord | undefined
     session_id,
     timestamp,
     context: context as HistoryRecord['context'],
-    engine_verdict: engine_verdict as HistoryRecord['engine_verdict'],
+    engine_verdict: engine_verdict === 'Safe'
+      ? NO_RISK_VERDICT_LABEL
+      : engine_verdict as HistoryRecord['engine_verdict'],
     triggered_rules: triggered_rules.map(Number),
     consent_given,
   };

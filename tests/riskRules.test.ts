@@ -394,13 +394,13 @@ describe('Parser Errors in Risk Engine', () => {
   it('does not treat a malformed UPI address as a safe payment', () => {
     const a = assess('upi://pay?pa=not-a-valid-vpa&pn=Shop');
 
-    expect(a.verdict).not.toBe('Safe');
+    expect(a.verdict).not.toBe(NO_RISK_VERDICT_LABEL);
     expect(a.triggeredRules.some(rule => rule.code === 'INVALID_UPI_PAYLOAD')).toBe(true);
   });
 
   it('flags negative amount as Risky / Check first, NOT silent Safe', () => {
     const a = assess('upi://pay?pa=canteen@testbank&pn=Campus%20Canteen&am=-150.00');
-    expect(a.verdict).not.toBe('Safe');
+    expect(a.verdict).not.toBe(NO_RISK_VERDICT_LABEL);
     expect(a.triggeredRules.length).toBeGreaterThanOrEqual(1);
     expect(a.triggeredRules.find(rule => rule.code === 'INVALID_AMOUNT')?.title).toBe('Invalid amount');
     expect(a.triggeredRules.some(rule => rule.title === 'Unusually High Payment Amount')).toBe(false);
@@ -408,7 +408,7 @@ describe('Parser Errors in Risk Engine', () => {
 
   it('flags non-numeric invalid amount as not Safe', () => {
     const a = assess('upi://pay?pa=canteen@testbank&pn=Campus%20Canteen&am=abc');
-    expect(a.verdict).not.toBe('Safe');
+    expect(a.verdict).not.toBe(NO_RISK_VERDICT_LABEL);
     expect(a.triggeredRules.length).toBeGreaterThanOrEqual(1);
     expect(a.triggeredRules.find(rule => rule.code === 'INVALID_AMOUNT')?.title).toBe('Invalid amount');
     expect(a.triggeredRules.some(rule => rule.title === 'Unusually High Payment Amount')).toBe(false);
@@ -422,7 +422,7 @@ describe('Parser Errors in Risk Engine', () => {
 describe('Neutral Wording Verification', () => {
   it('safe recommendation uses neutral language', () => {
     const a = assess('upi://pay?pa=canteen@testbank&pn=Campus%20Canteen&am=50.00');
-    expect(a.verdict).toBe('Safe');
+    expect(a.verdict).toBe(NO_RISK_VERDICT_LABEL);
     expect(a.recommendedCheck).toContain('does not verify the recipient');
     expect(a.recommendedCheck).not.toContain('match a trusted payee');
   });
@@ -485,7 +485,7 @@ describe('Scenario ground truth and engine verdicts', () => {
         scenario.context
       );
       expect(assessment.triggeredRules, scenario.id).toHaveLength(0);
-      expect(assessment.verdict, scenario.id).toBe('Safe');
+      expect(assessment.verdict, scenario.id).toBe(NO_RISK_VERDICT_LABEL);
       expect(expectedVerdictFor(scenario), scenario.id).toBe(NO_RISK_VERDICT_LABEL);
     }
   });
@@ -514,7 +514,7 @@ describe('Scenario ground truth and engine verdicts', () => {
       scenario.context
     );
     expect(assessment.triggeredRules).toHaveLength(0);
-    expect(assessment.verdict).toBe('Safe');
+    expect(assessment.verdict).toBe(NO_RISK_VERDICT_LABEL);
   });
 
   it('SCEN-03 does not trigger Rule 5', () => {
@@ -525,7 +525,7 @@ describe('Scenario ground truth and engine verdicts', () => {
       scenario.context
     );
     expect(assessment.triggeredRules).toHaveLength(0);
-    expect(assessment.verdict).toBe('Safe');
+    expect(assessment.verdict).toBe(NO_RISK_VERDICT_LABEL);
   });
 
   it('SCEN-05 triggers only Rule 4 for refund wording', () => {
@@ -595,7 +595,7 @@ describe('Scenario ground truth and engine verdicts', () => {
       scenario.context
     );
     expect(scenario.knownLimitation).toBe(true);
-    expect(assessment.verdict).toBe('Safe');
+    expect(assessment.verdict).toBe(NO_RISK_VERDICT_LABEL);
     expect(assessment.triggeredRules).toHaveLength(0);
     expect(expectedVerdictFor(scenario)).toBe(NO_RISK_VERDICT_LABEL);
   });
