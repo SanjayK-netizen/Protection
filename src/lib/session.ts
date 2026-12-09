@@ -96,4 +96,14 @@ export function makeDecisionRecord(input: SessionRecordInput): HistoryRecord {
     decision: input.decision,
     decision_correct: scoreDecision(input.scenario.groundTruth, input.decision),
     followed_recommended_check: input.followedRecommendedCheck,
-    time_to_decision_seconds: Math.max(0, Math.round(input.timeToDecision
+    time_to_decision_seconds: Math.max(0, Math.round(input.timeToDecisionSeconds * 100) / 100),
+    explanation_text: input.mode === 'qrshield' ? input.explanationText : '',
+    record_type: 'session' as const,
+    session_id: input.sessionId,
+    timestamp: input.timestamp ?? new Date().toISOString(),
+    context: input.scenario.context,
+    engine_verdict: input.mode === 'qrshield' ? input.engineVerdict ?? '' : '',
+    triggered_rules: input.mode === 'qrshield' ? input.triggeredRules ?? [] : [],
+    consent_given: input.consentGiven ?? null,
+  };
+}
