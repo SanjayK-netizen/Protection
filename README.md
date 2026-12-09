@@ -26,7 +26,7 @@ npm test
 npm run build
 ```
 
-The current suite has 99 tests across 11 test files. The production build runs TypeScript checks and Vite. After building, preview the production output with:
+The current suite has 107 tests across 12 test files, including a labeled synthetic QR-payload regression corpus. Its metrics are not real-world performance estimates; see [Known limitations](docs/LIMITATIONS.md). The production build runs TypeScript checks and Vite. After building, preview the production output with:
 
 ```bash
 npm run preview

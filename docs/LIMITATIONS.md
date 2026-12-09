@@ -7,9 +7,10 @@ QRShield applies offline heuristics to QR payload text. It cannot verify the ide
 3. **Handle lists may be incomplete or outdated.** A listed UPI handle does not validate the specific account or payee.
 4. **No merchant payees are preconfigured.** Look-alike checks only work when a trusted-payee list is supplied by a reliable source.
 5. **A matching displayed name and UPI ID can still be deceptive.** The app cannot determine who controls an account.
-6. **Amount limits are placeholders.** They have not been established by user research.
-7. **No human testing has been done.** The app has not been validated as effective at preventing harmful payments.
-8. **Camera QR decoding runs locally via jsQR.** No banking API, payment rail, or live payment verification is integrated.
-9. **History exists only in this browser.** Local storage can be cleared or blocked; exported records may contain old research-session data.
+6. **Amount limits are placeholders.** The regression suite checks that amounts at or below each configured threshold do not trigger the amount rule and amounts just above it do. These boundaries are implementation checks, not empirically calibrated limits.
+7. **Regression metrics are synthetic, not real-world estimates.** The controlled corpus in `tests/riskCorpus.test.ts` currently has 7 labeled legitimate and 8 labeled suspicious payloads. It produces 1 false alarm out of 7 legitimate examples (SCEN-09, a merchant payment above the placeholder amount limit) and misses 0 of 8 suspicious examples. The sample is small, partly reuses built-in scenarios, and has developer-assigned labels; these rates must not be interpreted as expected real-world performance. Thresholds have not been changed based on this corpus because doing so would overfit synthetic examples.
+8. **No human testing has been done.** The app has not been validated as effective at preventing harmful payments.
+9. **Camera QR decoding runs locally via jsQR.** No banking API, payment rail, or live payment verification is integrated.
+10. **History exists only in this browser.** Local storage can be cleared or blocked; exported records may contain old research-session data.
 
 Do not treat QRShield as the sole basis for making a payment. Confirm the recipient and amount independently using a trusted channel.
