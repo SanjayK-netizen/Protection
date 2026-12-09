@@ -45,13 +45,23 @@ describe('UPI and QR Payload Parser (upiParser)', () => {
       expect(parsed.error).toBeUndefined();
     });
 
-    it('handles payee address without an @ symbol gracefully', () => {
+    it('flags payee addresses without a valid UPI handle', () => {
       const raw = 'upi://pay?pa=singleword&pn=Student';
       const parsed = parseUpiPayload(raw);
 
       expect(parsed.isUpi).toBe(true);
       expect(parsed.username).toBe('singleword');
       expect(parsed.handle).toBeUndefined();
+      expect(parsed.validationErrors).toContain('The UPI payment address (pa) is malformed.');
+    });
+
+    it('flags missing payee addresses and duplicate critical fields', () => {
+      const parsed = parseUpiPayload('upi://pay?pa=shop@testbank&pa=other@testbank');
+
+      expect(parsed.validationErrors).toContain("The 'pa' parameter is duplicated.");
+      expect(parseUpiPayload('upi://pay?pn=Shop').validationErrors).toContain(
+        'The UPI payment address (pa) is missing.'
+      );
     });
   });
 
@@ -85,6 +95,40 @@ describe('UPI and QR Payload Parser (upiParser)', () => {
       expect(parsed.am).toBeUndefined();
       expect(parsed.error).toBeDefined();
       expect(parsed.error).toContain('Invalid or negative');
+    });
+
+    it('rejects zero, excessive precision, and unsupported currencies', () => {
+      const parsed = parseUpiPayload(
+        'upi://pay?pa=shop@testbank&am=0.00&cu=USD'
+      );
+      const excessivePrecision = parseUpiPayload(
+        'upi://pay?pa=shop@testbank&am=10.001'
+      );
+
+      expect(parsed.error).toContain('positive number');
+      expect(parsed.validationErrors).toContain(
+        "Unsupported currency 'USD'. Only INR is supported."
+      );
+      expect(excessivePrecision.error).toContain('positive number');
+      expect(parseUpiPayload('upi://pay?pa=shop@testbank&cu=').validationErrors).toContain(
+        "Unsupported currency ''. Only INR is supported."
+      );
+    });
+
+    it('flags malformed and suspicious embedded URLs', () => {
+      const malformed = parseUpiPayload(
+        'upi://pay?pa=shop@testbank&url=javascript%3Aalert(1)'
+      );
+      expect(malformed.validationErrors).toContain(
+        'The embedded URL must use HTTPS and include a hostname.'
+      );
+
+      const shortened = parseUpiPayload(
+        'upi://pay?pa=shop@testbank&url=https%3A%2F%2Fbit.ly%2Fpay'
+      );
+      expect(shortened.validationErrors).toContain(
+        'The embedded URL uses a link-shortening service.'
+      );
     });
 
     it('flags unsupported UPI schemes as explicit errors', () => {

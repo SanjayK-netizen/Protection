@@ -391,6 +391,13 @@ describe('Rule 7 — Urgency Language (Whole Word / Phrase Matching)', () => {
 // ---------------------------------------------------------------------------
 
 describe('Parser Errors in Risk Engine', () => {
+  it('does not treat a malformed UPI address as a safe payment', () => {
+    const a = assess('upi://pay?pa=not-a-valid-vpa&pn=Shop');
+
+    expect(a.verdict).not.toBe('Safe');
+    expect(a.triggeredRules.some(rule => rule.code === 'INVALID_UPI_PAYLOAD')).toBe(true);
+  });
+
   it('flags negative amount as Risky / Check first, NOT silent Safe', () => {
     const a = assess('upi://pay?pa=canteen@testbank&pn=Campus%20Canteen&am=-150.00');
     expect(a.verdict).not.toBe('Safe');

@@ -246,6 +246,14 @@ export function evaluateRisk(
       reason: `The UPI payload embeds an external URL ('${payload.url}') that may redirect your payment unexpectedly.`,
       severity: 'high',
     });
+  } else if (payload.validationErrors?.length) {
+    triggeredRules.push({
+      id: 6,
+      code: 'INVALID_UPI_PAYLOAD',
+      title: 'Invalid UPI Payment Details',
+      reason: payload.validationErrors.join(' '),
+      severity: 'high',
+    });
   }
 
   // ------------------------------------------------------------------

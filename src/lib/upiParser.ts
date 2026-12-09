@@ -20,6 +20,7 @@ export interface ParsedUpiPayload {
   username?: string;
   handle?: string;
   error?: string;
+  validationErrors?: string[];
 }
 
 const SHORTENED_DOMAINS = new Set([
@@ -68,6 +69,24 @@ export function isShortenedUrl(url: string): boolean {
   }
 }
 
+function validateEmbeddedUrl(value: string): string | undefined {
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== 'https:' || !parsed.hostname) {
+      return 'The embedded URL must use HTTPS and include a hostname.';
+    }
+    if (parsed.username || parsed.password) {
+      return 'The embedded URL contains credentials.';
+    }
+    if (isShortenedUrl(value)) {
+      return 'The embedded URL uses a link-shortening service.';
+    }
+  } catch {
+    return 'The embedded URL is malformed.';
+  }
+  return undefined;
+}
+
 /**
  * Parses raw text extracted from a QR code. Never throws on malformed input.
  */
@@ -95,7 +114,7 @@ export function parseUpiPayload(raw: string): ParsedUpiPayload {
     };
   }
 
-  if (/^upi:\/\//i.test(trimmed) && !/^upi:\/\/pay/i.test(trimmed)) {
+  if (/^upi:\/\//i.test(trimmed) && !/^upi:\/\/pay(?:\?|$)/i.test(trimmed)) {
     return {
       raw,
       isUpi: false,
@@ -106,7 +125,7 @@ export function parseUpiPayload(raw: string): ParsedUpiPayload {
   }
 
   // 2. Check if it's a UPI payment URI
-  if (/^upi:\/\/pay/i.test(trimmed)) {
+  if (/^upi:\/\/pay(?:\?|$)/i.test(trimmed)) {
     try {
       const qIndex = trimmed.indexOf('?');
       if (qIndex === -1) {
@@ -131,6 +150,30 @@ export function parseUpiPayload(raw: string): ParsedUpiPayload {
       const tr = params.get('tr') ?? undefined;
       const tid = params.get('tid') ?? undefined;
       const url = params.get('url') ?? undefined;
+      const validationErrors: string[] = [];
+
+      for (const parameter of ['pa', 'am', 'cu', 'url']) {
+        if (params.getAll(parameter).length > 1) {
+          validationErrors.push(`The '${parameter}' parameter is duplicated.`);
+        }
+      }
+
+      if (!pa?.trim()) {
+        validationErrors.push('The UPI payment address (pa) is missing.');
+      } else if (
+        !/^[A-Za-z0-9][A-Za-z0-9._-]*@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*$/.test(pa)
+      ) {
+        validationErrors.push('The UPI payment address (pa) is malformed.');
+      }
+
+      if (params.has('cu') && cu?.toUpperCase() !== 'INR') {
+        validationErrors.push(`Unsupported currency '${cu}'. Only INR is supported.`);
+      }
+
+      if (url) {
+        const urlError = validateEmbeddedUrl(url);
+        if (urlError) validationErrors.push(urlError);
+      }
 
       let am: number | undefined = undefined;
       let amError: string | undefined = undefined;
@@ -138,7 +181,12 @@ export function parseUpiPayload(raw: string): ParsedUpiPayload {
       if (amRaw !== undefined) {
         const trimmedAm = amRaw.trim();
         const parsedAm = Number(trimmedAm);
-        if (trimmedAm === '' || isNaN(parsedAm) || parsedAm < 0 || !isFinite(parsedAm)) {
+        if (
+          !/^\d+(?:\.\d{1,2})?$/.test(trimmedAm) ||
+          isNaN(parsedAm) ||
+          parsedAm <= 0 ||
+          !isFinite(parsedAm)
+        ) {
           amError = `Invalid or negative transaction amount ('${amRaw}'). Amount must be a positive number.`;
         } else {
           am = parsedAm;
@@ -175,6 +223,7 @@ export function parseUpiPayload(raw: string): ParsedUpiPayload {
         username,
         handle,
         error: amError,
+        validationErrors: validationErrors.length > 0 ? validationErrors : undefined,
       };
     } catch (err) {
       return {

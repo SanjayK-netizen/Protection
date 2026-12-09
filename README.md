@@ -34,7 +34,7 @@ npm run preview
 
 ## How it works
 
-1. `src/lib/upiParser.ts` extracts payment details from a `upi://pay` payload and identifies unsupported payloads and web links.
+1. `src/lib/upiParser.ts` extracts payment details from a `upi://pay` payload and validates the payee address, amount, currency, duplicate critical fields, and embedded URLs; it also identifies unsupported payloads and web links.
 2. `src/lib/riskRules.ts` checks for seven risk patterns: name mismatch, unrecognized UPI handle, configured-payee look-alike, deceptive payment wording, unusual amount, non-UPI or web-link payload, and urgency wording.
 3. QRShield shows the details, any indicators found, and a suggested next step.
 
