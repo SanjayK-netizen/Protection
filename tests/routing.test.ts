@@ -3,7 +3,7 @@ import { formatHash, parseHash } from '../src/app/routing';
 
 describe('App routing', () => {
   it('round-trips the supported pages', () => {
-    for (const page of ['dashboard', 'inspect', 'compare', 'session', 'history', 'limitations'] as const) {
+    for (const page of ['dashboard', 'inspect', 'compare', 'session', 'history'] as const) {
       expect(parseHash(formatHash({ page }))).toEqual({ page });
     }
   });

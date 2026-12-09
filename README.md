@@ -72,8 +72,7 @@ src/
 │   ├── inspect/
 │   ├── compare/
 │   ├── session/
-│   ├── history/
-│   └── limitations/
+│   └── history/
 ├── data/         synthetic scenarios and convenience UPI-handle list
 ├── styles/       application stylesheet
 └── vite-env.d.ts Vite type declarations

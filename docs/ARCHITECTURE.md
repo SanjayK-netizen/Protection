@@ -17,7 +17,6 @@ src/
 │   ├── dashboard/ (DashboardScreen.tsx)
 │   ├── history/ (HistoryScreen.tsx)
 │   ├── inspect/ (InspectScreen.tsx)
-│   ├── limitations/ (LimitationsScreen.tsx)
 │   └── session/ (ScenarioScreen.tsx, StartScreen.tsx, SummaryScreen.tsx,
 │                 TestSessionScreen.tsx)
 ├── study/ (assessment.ts, csv.ts, history.ts, session.ts)

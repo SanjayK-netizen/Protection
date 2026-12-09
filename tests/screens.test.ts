@@ -6,7 +6,6 @@ import { CompareScreen } from '../src/screens/compare/CompareScreen';
 import { DashboardScreen } from '../src/screens/dashboard/DashboardScreen';
 import { HistoryScreen } from '../src/screens/history/HistoryScreen';
 import { InspectScreen } from '../src/screens/inspect/InspectScreen';
-import { LimitationsScreen } from '../src/screens/limitations/LimitationsScreen';
 import { TestSessionScreen } from '../src/screens/session/TestSessionScreen';
 import { VerdictPanel } from '../src/components/VerdictPanel';
 import { TrustedQrRegistryPanel } from '../src/components/TrustedQrRegistryPanel';
@@ -22,7 +21,6 @@ describe('QRShield screens', () => {
       createElement(CompareScreen),
       createElement(TestSessionScreen),
       createElement(HistoryScreen),
-      createElement(LimitationsScreen),
     ];
     for (const element of elements) {
       expect(() => renderToStaticMarkup(element)).not.toThrow();

@@ -6,7 +6,6 @@ import { CompareScreen } from '../src/screens/compare/CompareScreen';
 import { DashboardScreen } from '../src/screens/dashboard/DashboardScreen';
 import { HistoryScreen } from '../src/screens/history/HistoryScreen';
 import { InspectScreen } from '../src/screens/inspect/InspectScreen';
-import { LimitationsScreen } from '../src/screens/limitations/LimitationsScreen';
 import { TestSessionScreen } from '../src/screens/session/TestSessionScreen';
 
 describe('Phase 3 screen rendering', () => {
@@ -18,7 +17,6 @@ describe('Phase 3 screen rendering', () => {
       createElement(CompareScreen, { initialScenarioId: 'SCEN-10' }),
       createElement(TestSessionScreen),
       createElement(HistoryScreen),
-      createElement(LimitationsScreen),
     ];
     for (const element of elements) {
       expect(() => renderToStaticMarkup(element)).not.toThrow();

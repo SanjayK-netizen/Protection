@@ -3,10 +3,9 @@ export type AppRoute =
   | { page: 'inspect'; scenarioId?: string }
   | { page: 'compare'; scenarioId?: string }
   | { page: 'session' }
-  | { page: 'history' }
-  | { page: 'limitations' };
+  | { page: 'history' };
 
-const VALID_PAGES = new Set(['dashboard', 'inspect', 'compare', 'session', 'history', 'limitations']);
+const VALID_PAGES = new Set(['dashboard', 'inspect', 'compare', 'session', 'history']);
 
 export function parseHash(hash: string): AppRoute {
   const normalized = hash.startsWith('#') ? hash.slice(1) : hash;

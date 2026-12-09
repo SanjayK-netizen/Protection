@@ -8,7 +8,6 @@ import { InspectScreen } from '../screens/inspect/InspectScreen';
 import { CompareScreen } from '../screens/compare/CompareScreen';
 import { TestSessionScreen } from '../screens/session/TestSessionScreen';
 import { HistoryScreen } from '../screens/history/HistoryScreen';
-import { LimitationsScreen } from '../screens/limitations/LimitationsScreen';
 
 export default function App() {
   const [sessionActive, setSessionActive] = useState(false);
@@ -27,7 +26,6 @@ export default function App() {
           {visibleRoute.page === 'compare' && <CompareScreen initialScenarioId={visibleRoute.scenarioId} />}
           {visibleRoute.page === 'session' && <TestSessionScreen onSessionActiveChange={setSessionActive} />}
           {visibleRoute.page === 'history' && <HistoryScreen />}
-          {visibleRoute.page === 'limitations' && <LimitationsScreen />}
         </main>
       </div>
     </div>

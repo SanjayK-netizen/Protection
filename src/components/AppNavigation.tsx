@@ -1,6 +1,6 @@
 import type { AppRoute } from '../app/routing';
 import { formatHash } from '../app/routing';
-import { GitCompareArrows, History, Info, LayoutDashboard, Play, ScanLine } from 'lucide-react';
+import { GitCompareArrows, History, LayoutDashboard, Play, ScanLine } from 'lucide-react';
 import { domAnimation, LazyMotion, MotionConfig, m } from 'motion/react';
 
 interface AppNavigationProps {
@@ -13,7 +13,6 @@ const items = [
   { page: 'compare', label: 'Compare modes', icon: GitCompareArrows },
   { page: 'session', label: 'Test session', icon: Play },
   { page: 'history', label: 'History & export', icon: History },
-  { page: 'limitations', label: 'Limitations', icon: Info },
 ];
 
 export function AppNavigation({ route }: AppNavigationProps) {
