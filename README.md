@@ -1,6 +1,6 @@
 # QRShield (Protector)
 
-QRShield reads the contents of a QR code and checks payment details for common risk patterns before a payment is made. It does not determine whether a code is original or fake: a QR payload can be copied, and the app has no authoritative merchant or bank verification source.
+QRShield reads the contents of a QR code, checks payment details for common risk patterns, and offers a local demo comparison against QR references saved in this browser. The demo does not authenticate who registered a reference or connect to a merchant or bank, so it cannot independently determine whether an unregistered QR is fake.
 
 The Inspect screen includes live camera scanning and an image upload fallback; QR decoding runs locally in the browser. The app does not make payments, verify payments with a bank or merchant, or send inspection data to a server.
 
@@ -26,7 +26,7 @@ npm test
 npm run build
 ```
 
-The current suite has 108 tests across 12 test files, including a labeled synthetic QR-payload regression corpus. Its metrics are not real-world performance estimates; see [Known limitations](docs/LIMITATIONS.md). The production build runs TypeScript checks and Vite. After building, preview the production output with:
+The automated suite includes a labeled synthetic QR-payload regression corpus and tests for local reference comparison. Corpus metrics are not real-world performance estimates; see [Known limitations](docs/LIMITATIONS.md). The production build runs TypeScript checks and Vite. After building, preview the production output with:
 
 ```bash
 npm run preview
@@ -36,7 +36,8 @@ npm run preview
 
 1. `src/engine/upiParser.ts` extracts payment details from a `upi://pay` payload and validates the payee address, amount, currency, duplicate critical fields, and embedded URLs; it also identifies unsupported payloads and web links.
 2. `src/engine/riskRules.ts` checks for seven risk patterns: name mismatch, unrecognized UPI handle, configured-payee look-alike, deceptive payment wording, unusual amount, non-UPI or web-link payload, and urgency wording.
-3. QRShield shows the details, any indicators found, and a suggested next step.
+3. The registered-original demo compares the full decoded UPI payload against references saved in this browser. It reports an exact match or no local match; neither result authenticates a merchant or proves fraud.
+4. QRShield shows the payment details, any risk indicators, and a suggested next step.
 
 The handle list in `src/data/knownHandles.json` is only a convenience list and is not an authoritative or current verification source. General inspection has no preconfigured merchant payees; the controlled synthetic scenarios use their own test payees.
 
@@ -51,7 +52,7 @@ The handle list in `src/data/knownHandles.json` is only a convenience list and i
 
 - **A result is not proof of authenticity.** “No indicators found” means only that these checks did not match; it does not mean the QR code or payee is genuine.
 - **A result is not proof of fraud.** “Suspicious” means risk patterns were found; verify the recipient independently.
-- **Copied QR codes cannot be identified without a trusted original to compare against.**
+- **The local reference demo is not an authoritative registry.** Only save a QR after verifying it through an authorized merchant or administrator. A match means the payload equals a saved reference; “not registered” does not mean “fake.” Exact copies still match.
 - Amount thresholds are placeholders, not evidence-based recommendations.
 - No bank, merchant, or payment network is contacted to validate a transaction.
 - Live camera scanning and image upload are implemented, but no human testing has validated them. QR decoding runs locally in the browser; history remains in this browser and may be cleared or unavailable.

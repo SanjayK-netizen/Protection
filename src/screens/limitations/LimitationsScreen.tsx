@@ -1,18 +1,23 @@
 export const LIMITATIONS = [
   {
     severity: 'critical',
-    title: 'QRShield cannot determine whether a code is original or fake',
-    detail: 'A copied QR can contain the same payload as an original. Without a trusted original or authoritative merchant verification source, this app cannot distinguish them.',
+    title: 'The local reference list is not an authoritative source',
+    detail: 'The Inspect screen can compare a scanned UPI payload with references saved in this browser. Anyone using this browser can add or remove references; there is no admin authentication, issuer signature, or merchant connection.',
   },
   {
     severity: 'high',
-    title: 'Risk indicators do not prove fraud',
-    detail: 'A suspicious result points to patterns that need review. Independently confirm the recipient before deciding whether to pay.',
+    title: 'A reference match does not prove authenticity',
+    detail: 'An exact payload match means only that the decoded UPI parameters equal a locally saved reference. It does not prove who registered that reference or that the scanned physical QR is the original; an exact copy also matches.',
+  },
+  {
+    severity: 'high',
+    title: 'No match does not prove a QR is fake',
+    detail: '“Not registered here” means no saved reference has the same decoded UPI payload. A suspicious risk result points to patterns that need review, not confirmed fraud.',
   },
   {
     severity: 'high',
     title: 'No authoritative account verification',
-    detail: 'The app does not contact a bank, merchant, payment network, or trusted registry. A listed UPI handle does not validate the specific account.',
+    detail: 'The app does not contact a bank, merchant, payment network, or authoritative registry. A listed UPI handle does not validate the specific account.',
   },
   {
     severity: 'medium',
@@ -43,7 +48,7 @@ export function LimitationsScreen() {
         <div>
           <p className="eyebrow">Read before interpreting results</p>
           <h1>Limitations</h1>
-          <p>QRShield reports risk patterns; it does not verify a payment destination.</p>
+          <p>QRShield offers a local reference comparison and risk-pattern checks; it does not verify a payment destination.</p>
         </div>
       </header>
       <div className="limitations-list">

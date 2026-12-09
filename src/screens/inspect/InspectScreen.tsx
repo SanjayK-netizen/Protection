@@ -4,6 +4,7 @@ import { evaluateRisk } from '../../engine/riskRules';
 import { parseUpiPayload } from '../../engine/upiParser';
 import { PaymentCard } from '../../components/PaymentCard';
 import { VerdictPanel } from '../../components/VerdictPanel';
+import { TrustedQrRegistryPanel } from '../../components/TrustedQrRegistryPanel';
 import { historyStore, type HistoryRecord } from '../../study/history';
 import { CameraScanner } from '../../components/CameraScanner';
 import { Alert, AlertDescription } from '../../components/ui/alert';
@@ -206,6 +207,7 @@ export function InspectScreen() {
           ) : (
             <>
               <PaymentCard payload={liveInspection.payload} />
+              <TrustedQrRegistryPanel rawPayload={liveInspection.payload.raw} />
               <VerdictPanel assessment={liveInspection.assessment} />
               <section className="rule-table-section my-5">
                 <div className="mb-3 flex items-center justify-between gap-3">

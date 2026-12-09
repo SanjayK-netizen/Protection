@@ -60,7 +60,7 @@ export function AppNavigation({ route }: AppNavigationProps) {
             })}
           </div>
           <p className="navigation-footnote mt-auto px-1 pb-1 pt-6 text-xs leading-relaxed text-slate-500 max-[900px]:hidden">
-            Offline checks · No QR authenticity verification
+            Local reference demo · No bank verification
           </p>
         </nav>
       </LazyMotion>

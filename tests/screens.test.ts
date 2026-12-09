@@ -9,6 +9,7 @@ import { InspectScreen } from '../src/screens/inspect/InspectScreen';
 import { LimitationsScreen } from '../src/screens/limitations/LimitationsScreen';
 import { TestSessionScreen } from '../src/screens/session/TestSessionScreen';
 import { VerdictPanel } from '../src/components/VerdictPanel';
+import { TrustedQrRegistryPanel } from '../src/components/TrustedQrRegistryPanel';
 import { evaluateRisk } from '../src/engine/riskRules';
 import { parseUpiPayload } from '../src/engine/upiParser';
 
@@ -48,5 +49,15 @@ describe('QRShield screens', () => {
       'Before paying, confirm the recipient and amount independently through a trusted channel.'
     );
     expect(markup).toContain('cannot confirm that a QR code is original');
+  });
+
+  it('renders a separate local registered-QR comparison panel', () => {
+    const markup = renderToStaticMarkup(createElement(TrustedQrRegistryPanel, {
+      rawPayload: 'upi://pay?pa=shop@okaxis&pn=Campus%20Shop&am=50',
+    }));
+
+    expect(markup).toContain('Registered reference comparison');
+    expect(markup).toContain('Local reference demo');
+    expect(markup).toContain('Loading local references');
   });
 });

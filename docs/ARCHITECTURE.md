@@ -6,9 +6,11 @@
 src/
 ├── app/ (App.tsx, main.tsx, routing.ts)
 ├── components/ (.gitkeep, AppNavigation.tsx, CameraScanner.tsx, PaymentCard.tsx,
+│               TrustedQrRegistryPanel.tsx,
 │               SimulationBanner.tsx, VerdictBadge.tsx, VerdictPanel.tsx)
 ├── data/ (.gitkeep, knownHandles.json, scenarios.json)
-├── engine/ (.gitkeep, config.ts, riskRules.ts, scenarios.ts, types.ts, upiParser.ts)
+├── engine/ (.gitkeep, config.ts, riskRules.ts, scenarios.ts, trustedQrRegistry.ts,
+│            types.ts, upiParser.ts)
 ├── screens/
 │   ├── .gitkeep
 │   ├── compare/ (CompareScreen.tsx)
@@ -31,6 +33,7 @@ docs/ (.gitkeep, ARCHITECTURE.md, LIMITATIONS.md)
 ## Folder responsibilities
 
 - `src/engine/`: parser, risk rules, configuration, scenarios, and shared types.
+- `src/engine/trustedQrRegistry.ts`: exact decoded-payload comparison and browser-storage helpers for the local registry demo.
 - `src/study/`: assessment, session, local-history, and CSV tools.
 - `src/app/`: application shell, hash routing, and React entry point.
 - `src/components/`: reusable UI components.
