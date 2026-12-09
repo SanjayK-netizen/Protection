@@ -1,4 +1,5 @@
-import { NO_RISK_VERDICT_LABEL, type RiskAssessment } from '../lib/riskRules';
+import { NO_RISK_VERDICT_LABEL } from '../engine/riskRules';
+import type { RiskAssessment } from '../engine/types';
 import { VerdictBadge } from './VerdictBadge';
 
 interface VerdictPanelProps {

@@ -1,14 +1,14 @@
 import { useState, useSyncExternalStore } from 'react';
-import { parseHash, getHashSnapshot, getServerHashSnapshot, subscribeToHash } from './lib/routing';
-import { useHistoryRecords } from './lib/history';
-import { SimulationBanner } from './components/SimulationBanner';
-import { AppNavigation } from './components/AppNavigation';
-import { DashboardScreen } from './screens/DashboardScreen';
-import { InspectScreen } from './screens/InspectScreen';
-import { CompareScreen } from './screens/CompareScreen';
-import { TestSessionScreen } from './screens/TestSessionScreen';
-import { HistoryScreen } from './screens/HistoryScreen';
-import { LimitationsScreen } from './screens/LimitationsScreen';
+import { parseHash, getHashSnapshot, getServerHashSnapshot, subscribeToHash } from './routing';
+import { useHistoryRecords } from '../study/history';
+import { SimulationBanner } from '../components/SimulationBanner';
+import { AppNavigation } from '../components/AppNavigation';
+import { DashboardScreen } from '../screens/dashboard/DashboardScreen';
+import { InspectScreen } from '../screens/inspect/InspectScreen';
+import { CompareScreen } from '../screens/compare/CompareScreen';
+import { TestSessionScreen } from '../screens/session/TestSessionScreen';
+import { HistoryScreen } from '../screens/history/HistoryScreen';
+import { LimitationsScreen } from '../screens/limitations/LimitationsScreen';
 
 export default function App() {
   const [sessionActive, setSessionActive] = useState(false);

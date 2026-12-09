@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
-import { assessmentForMode } from '../src/lib/assessment';
-import { parseUpiPayload } from '../src/lib/upiParser';
+import { assessmentForMode } from '../src/study/assessment';
+import { parseUpiPayload } from '../src/engine/upiParser';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PaymentCard } from '../src/components/PaymentCard';
-import { ScenarioScreen } from '../src/screens/ScenarioScreen';
+import { ScenarioScreen } from '../src/screens/session/ScenarioScreen';
 
 describe('Baseline mode privacy boundary', () => {
   it('does not call the risk evaluator', () => {

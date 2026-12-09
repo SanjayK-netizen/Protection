@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { AMOUNT_THRESHOLD_MAP, type UserContext } from '../src/config';
-import { NO_RISK_VERDICT_LABEL, evaluateRisk } from '../src/lib/riskRules';
-import { ENGINE_OPTIONS, SCENARIOS } from '../src/lib/scenarios';
-import { parseUpiPayload } from '../src/lib/upiParser';
+import { AMOUNT_THRESHOLD_MAP } from '../src/engine/config';
+import type { UserContext } from '../src/engine/types';
+import { NO_RISK_VERDICT_LABEL, evaluateRisk } from '../src/engine/riskRules';
+import { ENGINE_OPTIONS, SCENARIOS } from '../src/engine/scenarios';
+import { parseUpiPayload } from '../src/engine/upiParser';
 
 type CorpusLabel = 'legitimate' | 'suspicious';
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { createSessionPlan, followedRecommendation, isValidParticipantCode, scoreDecision } from '../src/lib/session';
-import { parseHash, formatHash } from '../src/lib/routing';
-import { SCENARIOS } from '../src/lib/scenarios';
-import { makeDecisionRecord } from '../src/lib/session';
-import { NO_RISK_VERDICT_LABEL } from '../src/lib/riskRules';
+import { createSessionPlan, followedRecommendation, isValidParticipantCode, scoreDecision } from '../src/study/session';
+import { parseHash, formatHash } from '../src/app/routing';
+import { SCENARIOS } from '../src/engine/scenarios';
+import { makeDecisionRecord } from '../src/study/session';
+import { NO_RISK_VERDICT_LABEL } from '../src/engine/riskRules';
 
 describe('Session plan and participant code', () => {
   it('creates twenty trials with every scenario once per mode and respects mode order', () => {

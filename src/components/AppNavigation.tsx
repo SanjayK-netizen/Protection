@@ -1,5 +1,5 @@
-import type { AppRoute } from '../lib/routing';
-import { formatHash } from '../lib/routing';
+import type { AppRoute } from '../app/routing';
+import { formatHash } from '../app/routing';
 
 interface AppNavigationProps {
   route: AppRoute;

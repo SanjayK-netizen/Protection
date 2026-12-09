@@ -1,36 +1,11 @@
 import knownHandlesData from '../data/knownHandles.json';
 import scenariosData from '../data/scenarios.json';
-import { LOOKALIKE_MAX_DISTANCE } from '../config';
-import type { UserContext } from '../config';
+import { LOOKALIKE_MAX_DISTANCE } from './config';
 import { evaluateRisk, NO_RISK_VERDICT_LABEL } from './riskRules';
-import type { RiskAssessment, Verdict } from './riskRules';
 import { parseUpiPayload } from './upiParser';
-import type { ParsedUpiPayload } from './upiParser';
+import type { EngineSummary, Scenario, ScenarioExpectedVerdict, ScenarioResult } from './types';
 
-export interface Scenario {
-  id: string;
-  context: UserContext;
-  setting: string;
-  title: string;
-  description: string;
-  rawPayload: string;
-  payeeName: string;
-  payeeVpa: string;
-  amount: number;
-  note: string;
-  groundTruth: 'safe' | 'risky';
-  knownLimitation?: boolean;
-}
-
-export interface ScenarioResult {
-  scenario: Scenario;
-  payload: ParsedUpiPayload;
-  assessment: RiskAssessment;
-  expectedVerdict: ScenarioExpectedVerdict;
-  outcome: 'Match' | 'Known limitation' | 'Mismatch';
-}
-
-export type ScenarioExpectedVerdict = typeof NO_RISK_VERDICT_LABEL | 'Check first' | 'Risky';
+export type { EngineSummary, Scenario, ScenarioExpectedVerdict, ScenarioResult } from './types';
 
 export const SCENARIOS = scenariosData as Scenario[];
 
@@ -65,10 +40,6 @@ export function expectedVerdictFor(scenario: Scenario): ScenarioExpectedVerdict 
   return EXPECTED_VERDICTS[scenario.id] ?? 'Risky';
 }
 
-function engineVerdictFor(expectedVerdict: ScenarioExpectedVerdict): Verdict {
-  return expectedVerdict;
-}
-
 export function assessScenario(
   scenario: Scenario,
   assess: typeof evaluateRisk = evaluateRisk
@@ -83,23 +54,10 @@ export function assessScenario(
     expectedVerdict,
     outcome: scenario.knownLimitation
       ? 'Known limitation'
-      : assessment.verdict === engineVerdictFor(expectedVerdict)
+      : assessment.verdict === expectedVerdict
         ? 'Match'
         : 'Mismatch',
   };
-}
-
-export interface EngineSummary {
-  scenarioCount: number;
-  safeGroundTruthCount: number;
-  riskyGroundTruthCount: number;
-  riskyFlagged: number;
-  inScopeRiskyCount: number;
-  inScopeRiskyFlagged: number;
-  safeRiskyCount: number;
-  safeCheckFirstCount: number;
-  ruleCoverage: { ruleId: number; count: number }[];
-  results: ScenarioResult[];
 }
 
 export function summarizeScenarios(): EngineSummary {

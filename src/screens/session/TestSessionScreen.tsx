@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ParticipantMode } from '../lib/assessment';
+import type { ParticipantMode } from '../../study/assessment';
 import { ScenarioScreen } from './ScenarioScreen';
 import type { ScenarioDetails } from './ScenarioScreen';
 import { StartScreen } from './StartScreen';
 import { SummaryScreen } from './SummaryScreen';
-import { assessmentForMode } from '../lib/assessment';
-import { createSessionPlan, followedRecommendation, makeDecisionRecord } from '../lib/session';
-import type { Decision, SessionPlan } from '../lib/session';
-import { SCENARIOS } from '../lib/scenarios';
-import { historyStore } from '../lib/history';
-import { parseUpiPayload } from '../lib/upiParser';
+import { assessmentForMode } from '../../study/assessment';
+import { createSessionPlan, followedRecommendation, makeDecisionRecord } from '../../study/session';
+import type { Decision, SessionPlan } from '../../study/session';
+import { SCENARIOS } from '../../engine/scenarios';
+import { historyStore } from '../../study/history';
+import { parseUpiPayload } from '../../engine/upiParser';
 
 type SessionPhase = 'start' | 'trial' | 'interstitial' | 'summary';
 

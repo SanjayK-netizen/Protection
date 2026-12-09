@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
-import type { UserContext } from '../config';
-import { evaluateRisk } from '../lib/riskRules';
-import { parseUpiPayload } from '../lib/upiParser';
-import { PaymentCard } from '../components/PaymentCard';
-import { VerdictPanel } from '../components/VerdictPanel';
-import { historyStore, type HistoryRecord } from '../lib/history';
-import { CameraScanner } from '../components/CameraScanner';
+import type { UserContext } from '../../engine/types';
+import { evaluateRisk } from '../../engine/riskRules';
+import { parseUpiPayload } from '../../engine/upiParser';
+import { PaymentCard } from '../../components/PaymentCard';
+import { VerdictPanel } from '../../components/VerdictPanel';
+import { historyStore, type HistoryRecord } from '../../study/history';
+import { CameraScanner } from '../../components/CameraScanner';
 
 const contexts: UserContext[] = ['student', 'employee', 'shop_customer', 'merchant', 'general'];
 

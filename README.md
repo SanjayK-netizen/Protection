@@ -34,8 +34,8 @@ npm run preview
 
 ## How it works
 
-1. `src/lib/upiParser.ts` extracts payment details from a `upi://pay` payload and validates the payee address, amount, currency, duplicate critical fields, and embedded URLs; it also identifies unsupported payloads and web links.
-2. `src/lib/riskRules.ts` checks for seven risk patterns: name mismatch, unrecognized UPI handle, configured-payee look-alike, deceptive payment wording, unusual amount, non-UPI or web-link payload, and urgency wording.
+1. `src/engine/upiParser.ts` extracts payment details from a `upi://pay` payload and validates the payee address, amount, currency, duplicate critical fields, and embedded URLs; it also identifies unsupported payloads and web links.
+2. `src/engine/riskRules.ts` checks for seven risk patterns: name mismatch, unrecognized UPI handle, configured-payee look-alike, deceptive payment wording, unusual amount, non-UPI or web-link payload, and urgency wording.
 3. QRShield shows the details, any indicators found, and a suggested next step.
 
 The handle list in `src/data/knownHandles.json` is only a convenience list and is not an authoritative or current verification source. General inspection has no preconfigured merchant payees; the controlled synthetic scenarios use their own test payees.
@@ -61,12 +61,23 @@ See [Known limitations](docs/LIMITATIONS.md) before relying on any result. Do no
 ## Project layout
 
 ```text
-src/lib/        parser, risk rules, scenarios, assessment, session, history, CSV
-src/screens/    Dashboard, Inspect, Compare, Test session, Scenario, Start, Summary, History, Limitations
-src/data/       synthetic scenarios and convenience UPI-handle list
-src/config.ts   thresholds and settings
-tests/          parser, rules, screens, routing, session, and export tests
-docs/           LIMITATIONS.md
+src/
+├── engine/       UPI parser, risk rules, configuration, scenarios, shared types
+├── study/        assessment, sessions, local history, CSV export
+├── app/          app shell, hash routing, React entry point
+├── components/   reusable UI components
+├── screens/
+│   ├── dashboard/
+│   ├── inspect/
+│   ├── compare/
+│   ├── session/
+│   ├── history/
+│   └── limitations/
+├── data/         synthetic scenarios and convenience UPI-handle list
+├── styles/       application stylesheet
+└── vite-env.d.ts Vite type declarations
+tests/            parser, rules, screens, routing, session, history, and export tests
+docs/             LIMITATIONS.md
 ```
 
 Stack: React 18, TypeScript, Vite 6, Vitest 2.

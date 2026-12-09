@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CSV_COLUMNS, downloadHistoryCsv, historyToCsv } from '../src/lib/csv';
-import type { HistoryRecord } from '../src/lib/history';
+import { CSV_COLUMNS, downloadHistoryCsv, historyToCsv } from '../src/study/csv';
+import type { HistoryRecord } from '../src/study/history';
 
 function makeRecord(overrides: Partial<HistoryRecord> = {}): HistoryRecord {
   return {

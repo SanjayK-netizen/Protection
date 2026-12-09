@@ -1,4 +1,4 @@
-import type { ParsedUpiPayload } from '../lib/upiParser';
+import type { ParsedUpiPayload } from '../engine/types';
 
 interface PaymentCardProps {
   payload: ParsedUpiPayload;

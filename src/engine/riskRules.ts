@@ -28,51 +28,30 @@
  * Always returns the list of triggered reasons, never only a score.
  */
 
-import { ParsedUpiPayload } from './upiParser';
+import type {
+  ParsedUpiPayload,
+  RiskAssessment,
+  RuleEvaluatorOptions,
+  TriggeredRule,
+  UserContext,
+  Verdict,
+} from './types';
 import {
   AMOUNT_THRESHOLD_MAP,
   LOOKALIKE_MAX_DISTANCE,
-  UserContext,
   DEFAULT_USER_CONTEXT,
-} from '../config';
+} from './config';
 import defaultKnownHandles from '../data/knownHandles.json';
+export type {
+  RiskAssessment,
+  RuleEvaluatorOptions,
+  TriggeredRule,
+  TrustedPayee,
+  UserContext,
+  Verdict,
+} from './types';
 
 export const NO_RISK_VERDICT_LABEL = 'No indicators detected';
-export type Verdict = typeof NO_RISK_VERDICT_LABEL | 'Check first' | 'Risky';
-export type { UserContext };
-
-export interface TriggeredRule {
-  id: number;
-  code: string;
-  title: string;
-  /** Plain-English explanation suitable for a non-technical user. */
-  reason: string;
-  severity: 'low' | 'medium' | 'high';
-}
-
-export interface RiskAssessment {
-  verdict: Verdict;
-  triggeredRules: TriggeredRule[];
-  /** Shorthand list of reasons (mirrors triggeredRules[].reason). */
-  reasons: string[];
-  recommendedCheck: string;
-  riskScore: number;
-  userContext: UserContext;
-}
-
-export interface TrustedPayee {
-  name: string;
-  vpa: string;
-  category?: string;
-}
-
-export interface RuleEvaluatorOptions {
-  knownHandles?: string[];
-  trustedPayees?: TrustedPayee[];
-  amountThreshold?: number;
-  lookalikeMaxDistance?: number;
-  context?: UserContext;
-}
 
 // ---------------------------------------------------------------------------
 // Keyword lists

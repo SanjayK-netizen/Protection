@@ -3,25 +3,9 @@
  * Parses NPCI UPI URI specifications (upi://pay?...) and detects non-UPI web links / shortened URLs.
  */
 
-export interface ParsedUpiPayload {
-  raw: string;
-  isUpi: boolean;
-  isUrl: boolean;
-  isShortenedUrl: boolean;
-  pa?: string;
-  pn?: string;
-  am?: number;
-  cu?: string;
-  tn?: string;
-  mc?: string;
-  tr?: string;
-  tid?: string;
-  url?: string;
-  username?: string;
-  handle?: string;
-  error?: string;
-  validationErrors?: string[];
-}
+import type { ParsedUpiPayload } from './types';
+
+export type { ParsedUpiPayload } from './types';
 
 const SHORTENED_DOMAINS = new Set([
   'bit.ly',

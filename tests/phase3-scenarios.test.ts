@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   AMOUNT_THRESHOLD_MAP,
   LOOKALIKE_MAX_DISTANCE,
-} from '../src/config';
-import { NO_RISK_VERDICT_LABEL } from '../src/lib/riskRules';
-import { SCENARIOS, summarizeScenarios } from '../src/lib/scenarios';
+} from '../src/engine/config';
+import { NO_RISK_VERDICT_LABEL } from '../src/engine/riskRules';
+import { SCENARIOS, summarizeScenarios } from '../src/engine/scenarios';
 
 describe('Phase 3 fixed scenario and engine expectations', () => {
   it('loads the original ten scenarios and returns the specified engine verdicts', () => {

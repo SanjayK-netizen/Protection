@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseUpiPayload, isWebUrl, isShortenedUrl } from '../src/lib/upiParser';
+import { parseUpiPayload, isWebUrl, isShortenedUrl } from '../src/engine/upiParser';
 
 describe('UPI and QR Payload Parser (upiParser)', () => {
   describe('parseUpiPayload - Standard UPI URIs', () => {

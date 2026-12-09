@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { downloadHistoryCsv } from '../lib/csv';
-import { clearHistory, useHistoryRecords } from '../lib/history';
-import { verdictLabel } from '../components/VerdictBadge';
+import { downloadHistoryCsv } from '../../study/csv';
+import { clearHistory, useHistoryRecords } from '../../study/history';
+import { verdictLabel } from '../../components/VerdictBadge';
 
 export function HistoryScreen() {
   const records = useHistoryRecords();

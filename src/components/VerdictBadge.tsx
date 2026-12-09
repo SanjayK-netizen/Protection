@@ -1,4 +1,5 @@
-import { NO_RISK_VERDICT_LABEL, type Verdict } from '../lib/riskRules';
+import { NO_RISK_VERDICT_LABEL } from '../engine/riskRules';
+import type { Verdict } from '../engine/types';
 
 interface VerdictBadgeProps {
   verdict: Verdict;

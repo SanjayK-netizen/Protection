@@ -1,4 +1,6 @@
-export type UserContext = 'student' | 'employee' | 'shop_customer' | 'merchant' | 'general';
+import type { UserContext } from './types';
+
+export type { UserContext } from './types';
 
 export const AMOUNT_THRESHOLD_MAP: Record<UserContext, number> = {
   student: 2000,

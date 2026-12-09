@@ -1,9 +1,7 @@
-import type { UserContext } from '../config';
-import type { ParticipantMode } from '../lib/assessment';
-import { PaymentCard } from '../components/PaymentCard';
-import { VerdictPanel } from '../components/VerdictPanel';
-import type { RiskAssessment } from '../lib/riskRules';
-import type { ParsedUpiPayload } from '../lib/upiParser';
+import type { UserContext, RiskAssessment, ParsedUpiPayload } from '../../engine/types';
+import type { ParticipantMode } from '../../study/assessment';
+import { PaymentCard } from '../../components/PaymentCard';
+import { VerdictPanel } from '../../components/VerdictPanel';
 
 export interface ScenarioDetails {
   id: string;

@@ -1,5 +1,5 @@
-import type { HistoryRecord } from '../lib/history';
-import { formatHash } from '../lib/routing';
+import type { HistoryRecord } from '../../study/history';
+import { formatHash } from '../../app/routing';
 
 interface DashboardScreenProps {
   history: HistoryRecord[];

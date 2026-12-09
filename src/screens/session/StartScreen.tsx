@@ -1,6 +1,6 @@
 import { FormEvent } from 'react';
-import type { ParticipantMode } from '../lib/assessment';
-import { isValidParticipantCode } from '../lib/session';
+import type { ParticipantMode } from '../../study/assessment';
+import { isValidParticipantCode } from '../../study/session';
 
 interface StartScreenProps {
   participantCode: string;

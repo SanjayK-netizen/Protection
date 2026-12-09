@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { PaymentCard } from '../components/PaymentCard';
-import { VerdictPanel } from '../components/VerdictPanel';
-import { formatHash } from '../lib/routing';
-import { summarizeScenarios } from '../lib/scenarios';
-import { parseUpiPayload } from '../lib/upiParser';
-import { VerdictBadge } from '../components/VerdictBadge';
+import { PaymentCard } from '../../components/PaymentCard';
+import { VerdictPanel } from '../../components/VerdictPanel';
+import { formatHash } from '../../app/routing';
+import { summarizeScenarios } from '../../engine/scenarios';
+import { parseUpiPayload } from '../../engine/upiParser';
+import { VerdictBadge } from '../../components/VerdictBadge';
 
 interface CompareScreenProps {
   initialScenarioId?: string;

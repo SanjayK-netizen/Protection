@@ -1,8 +1,6 @@
-import type { UserContext } from '../config';
-import { evaluateRisk } from './riskRules';
-import type { RiskAssessment } from './riskRules';
-import type { ParsedUpiPayload } from './upiParser';
-import { ENGINE_OPTIONS } from './scenarios';
+import type { ParsedUpiPayload, RiskAssessment, UserContext } from '../engine/types';
+import { evaluateRisk } from '../engine/riskRules';
+import { ENGINE_OPTIONS } from '../engine/scenarios';
 
 export type ParticipantMode = 'baseline' | 'qrshield';
 

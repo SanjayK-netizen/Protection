@@ -1,6 +1,6 @@
 import type { ParticipantMode } from './assessment';
-import type { Scenario } from './scenarios';
-import { NO_RISK_VERDICT_LABEL, type Verdict } from './riskRules';
+import type { Scenario, Verdict } from '../engine/types';
+import { NO_RISK_VERDICT_LABEL } from '../engine/riskRules';
 import type { HistoryRecord } from './history';
 
 export type Decision = 'Pay' | "Don't pay" | 'Verify first';

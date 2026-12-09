@@ -4,10 +4,10 @@ import {
   levenshteinDistance,
   isNameMatching,
   NO_RISK_VERDICT_LABEL,
-} from '../src/lib/riskRules';
-import { parseUpiPayload } from '../src/lib/upiParser';
-import { AMOUNT_THRESHOLD_MAP, UserContext } from '../src/config';
-import { ENGINE_OPTIONS, expectedVerdictFor, SCENARIOS } from '../src/lib/scenarios';
+} from '../src/engine/riskRules';
+import { parseUpiPayload } from '../src/engine/upiParser';
+import { AMOUNT_THRESHOLD_MAP, type UserContext } from '../src/engine/config';
+import { ENGINE_OPTIONS, expectedVerdictFor, SCENARIOS } from '../src/engine/scenarios';
 
 // ---------------------------------------------------------------------------
 // Test helpers

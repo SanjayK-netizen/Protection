@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
-import type { UserContext } from '../config';
-import { NO_RISK_VERDICT_LABEL, type Verdict } from './riskRules';
+import type { UserContext, Verdict } from '../engine/types';
+import { NO_RISK_VERDICT_LABEL } from '../engine/riskRules';
 
 type ParticipantMode = 'baseline' | 'qrshield';
 type Decision = 'Pay' | "Don't pay" | 'Verify first';

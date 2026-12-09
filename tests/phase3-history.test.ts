@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createHistoryStore, HISTORY_LIMIT, HistoryRecord, StorageLike } from '../src/lib/history';
-import { NO_RISK_VERDICT_LABEL } from '../src/lib/riskRules';
+import { createHistoryStore, HISTORY_LIMIT, HistoryRecord, StorageLike } from '../src/study/history';
+import { NO_RISK_VERDICT_LABEL } from '../src/engine/riskRules';
 
 class MemoryStorage implements StorageLike {
   values = new Map<string, string>();

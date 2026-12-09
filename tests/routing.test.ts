@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatHash, parseHash } from '../src/lib/routing';
+import { formatHash, parseHash } from '../src/app/routing';
 
 describe('App routing', () => {
   it('round-trips the supported pages', () => {

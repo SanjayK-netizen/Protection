@@ -2,12 +2,12 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { AppNavigation } from '../src/components/AppNavigation';
-import { CompareScreen } from '../src/screens/CompareScreen';
-import { DashboardScreen } from '../src/screens/DashboardScreen';
-import { HistoryScreen } from '../src/screens/HistoryScreen';
-import { InspectScreen } from '../src/screens/InspectScreen';
-import { LimitationsScreen } from '../src/screens/LimitationsScreen';
-import { TestSessionScreen } from '../src/screens/TestSessionScreen';
+import { CompareScreen } from '../src/screens/compare/CompareScreen';
+import { DashboardScreen } from '../src/screens/dashboard/DashboardScreen';
+import { HistoryScreen } from '../src/screens/history/HistoryScreen';
+import { InspectScreen } from '../src/screens/inspect/InspectScreen';
+import { LimitationsScreen } from '../src/screens/limitations/LimitationsScreen';
+import { TestSessionScreen } from '../src/screens/session/TestSessionScreen';
 
 describe('Phase 3 screen rendering', () => {
   it('renders every screen without errors, including the history external-store server snapshot', () => {
