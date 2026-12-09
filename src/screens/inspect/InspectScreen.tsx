@@ -6,6 +6,11 @@ import { PaymentCard } from '../../components/PaymentCard';
 import { VerdictPanel } from '../../components/VerdictPanel';
 import { historyStore, type HistoryRecord } from '../../study/history';
 import { CameraScanner } from '../../components/CameraScanner';
+import { Alert, AlertDescription } from '../../components/ui/alert';
+import { Button } from '../../components/ui/button';
+import { Textarea } from '../../components/ui/textarea';
+import GradientButton from '../../components/kokonutui/gradient-button';
+import { Camera, ClipboardPaste, Trash2 } from 'lucide-react';
 
 const contexts: UserContext[] = ['student', 'employee', 'shop_customer', 'merchant', 'general'];
 
@@ -101,8 +106,8 @@ export function InspectScreen() {
           <p>Scan a QR code or paste its contents to check for common risk indicators.</p>
         </div>
         {liveInspection && (
-          <div className="live-eval-pill" title="Evaluating risk rules in this browser">
-            <span className="live-eval-dot" />
+          <div className="live-eval-pill inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-medium text-teal-800" title="Evaluating risk rules in this browser">
+            <span className="live-eval-dot size-2 rounded-full bg-teal-600" />
             <span>Live analysis active</span>
           </div>
         )}
@@ -115,42 +120,46 @@ export function InspectScreen() {
       />
 
       <div className="inspect-layout">
-        <section className="panel inspect-controls">
-          <div className="camera-action-card">
+        <section className="panel inspect-controls rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5">
+          <div className="camera-action-card mb-1 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-teal-200 bg-teal-50/70 p-4">
             <div className="camera-action-info">
-              <h3>Scan a QR code</h3>
-              <p>Camera decoding happens locally in this browser.</p>
+              <h3 className="text-sm font-semibold text-slate-950">Scan a QR code</h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">Camera decoding happens locally in this browser.</p>
             </div>
-            <button
+            <GradientButton
               type="button"
-              className="primary-button camera-scan-btn"
+              className="camera-scan-btn h-10 rounded-xl px-4"
               onClick={() => setIsScannerOpen(true)}
+              icon={<Camera className="size-4" />}
             >
               Open camera
-            </button>
+            </GradientButton>
           </div>
 
           {cameraScannedSuccess && (
-            <div className="camera-scanned-banner" role="status">
+            <div className="camera-scanned-banner flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800" role="status">
+              <span className="font-semibold" aria-hidden="true">✓</span>
               QR code scanned successfully.
             </div>
           )}
 
-          <h2>Payment QR contents</h2>
-          <div className="payload-action-bar">
-            <label className="field-label" htmlFor="payload-input">QR payload text</label>
-            <div className="action-button-group">
-              <button type="button" className="action-small-btn" onClick={handlePasteFromClipboard}>
+          <h2 className="font-heading text-base font-semibold text-slate-950">Payment QR contents</h2>
+          <div className="payload-action-bar flex flex-wrap items-center justify-between gap-3">
+            <label className="field-label text-sm font-medium text-slate-700" htmlFor="payload-input">QR payload text</label>
+            <div className="action-button-group flex gap-2">
+              <Button type="button" variant="outline" size="sm" className="h-8 border-slate-300 bg-white text-slate-700 hover:bg-slate-50" onClick={handlePasteFromClipboard}>
+                <ClipboardPaste aria-hidden="true" />
                 Paste
-              </button>
-              <button type="button" className="action-small-btn" onClick={handleClear}>
+              </Button>
+              <Button type="button" variant="outline" size="sm" className="h-8 border-slate-300 bg-white text-slate-700 hover:bg-slate-50" onClick={handleClear}>
+                <Trash2 aria-hidden="true" />
                 Clear
-              </button>
+              </Button>
             </div>
           </div>
-          <textarea
+          <Textarea
             id="payload-input"
-            className="text-input payload-input"
+            className="payload-input min-h-40 resize-y border-slate-300 bg-white font-mono text-sm text-slate-900 shadow-xs placeholder:text-slate-400 focus-visible:border-teal-600 focus-visible:ring-teal-600/20"
             value={payloadText}
             maxLength={2000}
             placeholder="Scan, paste, or type the contents of a QR code"
@@ -160,15 +169,19 @@ export function InspectScreen() {
               setCameraScannedSuccess(false);
             }}
           />
-          {pasteError && <p className="form-error" role="alert">{pasteError}</p>}
+          {pasteError && (
+            <Alert variant="destructive" className="border-rose-200 bg-rose-50 text-rose-800">
+              <AlertDescription className="text-rose-800">{pasteError}</AlertDescription>
+            </Alert>
+          )}
 
-          <div className="input-meta">
+          <div className="input-meta flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <span>{payloadText.length} / 2000 characters</span>
-            <label htmlFor="context-select">Context for amount guidance</label>
+            <label className="font-medium text-slate-700" htmlFor="context-select">Context for amount guidance</label>
           </div>
           <select
             id="context-select"
-            className="text-input"
+            className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
             value={context}
             onChange={event => {
               setContext(event.target.value as UserContext);
@@ -181,23 +194,23 @@ export function InspectScreen() {
           </select>
         </section>
 
-        <section className="panel inspection-result">
-          <div className="panel-heading">
+        <section className="panel inspection-result rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5">
+          <div className="panel-heading mb-4 flex items-start justify-between gap-3">
             <div>
-              <p className="eyebrow">Risk indicator check</p>
-              <h2>Review the payment details</h2>
+              <p className="eyebrow text-xs font-semibold uppercase tracking-[0.12em] text-teal-700">Risk indicator check</p>
+              <h2 className="font-heading text-lg font-semibold text-slate-950">Review the payment details</h2>
             </div>
           </div>
           {!liveInspection ? (
-            <p className="empty-state">Scan a QR code or enter its payload to see payment details and risk indicators.</p>
+            <p className="empty-state rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-600">Scan a QR code or enter its payload to see payment details and risk indicators.</p>
           ) : (
             <>
               <PaymentCard payload={liveInspection.payload} />
               <VerdictPanel assessment={liveInspection.assessment} />
-              <section className="rule-table-section">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <h3>Risk indicator details</h3>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+              <section className="rule-table-section my-5">
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <h3 className="font-heading text-sm font-semibold text-slate-900">Risk indicator details</h3>
+                  <span className="text-xs text-slate-500">
                     Found: {liveInspection.assessment.triggeredRules.length} of 7
                   </span>
                 </div>
@@ -226,11 +239,11 @@ export function InspectScreen() {
                   </table>
                 </div>
               </section>
-              <div className="save-row">
-                <button type="button" className="secondary-button" onClick={saveToHistory}>
+              <div className="save-row mt-4 flex flex-wrap items-center gap-3">
+                <Button type="button" variant="outline" className="h-10 border-slate-300 bg-white px-4 text-slate-700 hover:bg-slate-50" onClick={saveToHistory}>
                   Save to history
-                </button>
-                {savedMessage && <span role="status">{savedMessage}</span>}
+                </Button>
+                {savedMessage && <span className="text-sm text-slate-600" role="status">{savedMessage}</span>}
               </div>
             </>
           )}

@@ -10,6 +10,8 @@ import type { Decision, SessionPlan } from '../../study/session';
 import { SCENARIOS } from '../../engine/scenarios';
 import { historyStore } from '../../study/history';
 import { parseUpiPayload } from '../../engine/upiParser';
+import { Button } from '../../components/ui/button';
+import GradientButton from '../../components/kokonutui/gradient-button';
 
 type SessionPhase = 'start' | 'trial' | 'interstitial' | 'summary';
 
@@ -140,12 +142,12 @@ export function TestSessionScreen({ onSessionActiveChange }: TestSessionScreenPr
   if (phase === 'interstitial') {
     const nextMode = plan?.modeOrder[modeIndex + 1];
     return (
-      <section className="workspace-screen interstitial-screen" aria-labelledby="interstitial-heading">
-        <p className="eyebrow">Mode transition</p>
-        <h1 id="interstitial-heading">First part complete</h1>
-        <p>Take a short pause. Next is {nextMode === 'baseline' ? 'Baseline' : 'QRShield'} mode, with a new random order of the same scenarios.</p>
-        <button type="button" className="primary-button" onClick={beginSecondMode}>Continue to {nextMode === 'baseline' ? 'Baseline' : 'QRShield'}</button>
-        <button type="button" className="text-button" onClick={endEarly}>End session early</button>
+      <section className="workspace-screen interstitial-screen mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="interstitial-heading">
+        <p className="eyebrow text-xs font-semibold uppercase tracking-[0.12em] text-teal-700">Mode transition</p>
+        <h1 id="interstitial-heading" className="font-heading text-2xl font-semibold tracking-tight text-slate-950">First part complete</h1>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">Take a short pause. Next is {nextMode === 'baseline' ? 'Baseline' : 'QRShield'} mode, with a new random order of the same scenarios.</p>
+        <GradientButton type="button" className="mt-5 w-full sm:max-w-sm" onClick={beginSecondMode}>Continue to {nextMode === 'baseline' ? 'Baseline' : 'QRShield'}</GradientButton>
+        <Button type="button" variant="ghost" className="mt-2 text-teal-700 underline underline-offset-4 hover:bg-teal-50" onClick={endEarly}>End session early</Button>
       </section>
     );
   }
@@ -170,10 +172,12 @@ export function TestSessionScreen({ onSessionActiveChange }: TestSessionScreenPr
 
   return (
     <div className="workspace-screen session-screen">
-      <div className="session-progress">
-        <span>Trial {completed + (paymentShown ? 0 : 1)} of 20</span>
-        <span>{activeMode === 'baseline' ? 'Baseline mode' : 'QRShield mode'}</span>
-        <button type="button" className="text-button" onClick={endEarly}>End session early</button>
+      <div className="session-progress mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 shadow-sm">
+        <span className="font-medium text-slate-800">Trial {completed + (paymentShown ? 0 : 1)} of 20</span>
+        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${activeMode === 'baseline' ? 'bg-slate-100 text-slate-700' : 'bg-teal-50 text-teal-800'}`}>
+          {activeMode === 'baseline' ? 'Baseline mode' : 'QRShield mode'}
+        </span>
+        <Button type="button" variant="ghost" className="text-teal-700 underline underline-offset-4 hover:bg-teal-50" onClick={endEarly}>End session early</Button>
       </div>
       <ScenarioScreen
         mode={activeMode}

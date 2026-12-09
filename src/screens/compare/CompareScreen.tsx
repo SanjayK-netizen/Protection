@@ -5,6 +5,7 @@ import { formatHash } from '../../app/routing';
 import { summarizeScenarios } from '../../engine/scenarios';
 import { parseUpiPayload } from '../../engine/upiParser';
 import { VerdictBadge } from '../../components/VerdictBadge';
+import { Button } from '../../components/ui/button';
 
 interface CompareScreenProps {
   initialScenarioId?: string;
@@ -24,12 +25,12 @@ export function CompareScreen({ initialScenarioId }: CompareScreenProps) {
       <header className="page-header">
         <div><p className="eyebrow">Mode comparison</p><h1>Baseline vs QRShield</h1><p>The same synthetic payload details are shown in both modes; only QRShield adds rule evaluation.</p></div>
       </header>
-      <div className="trial-cards">
-        <article className="trial-card"><span>T1 · Risky payments flagged</span><strong>{summary.riskyFlagged} of {summary.riskyGroundTruthCount}</strong><small>In-scope: {summary.inScopeRiskyFlagged} of {summary.inScopeRiskyCount} · Baseline: 0 by design</small></article>
-        <article className="trial-card"><span>T2 · Safe payment outcomes</span><strong>{summary.safeRiskyCount} RISKY · {summary.safeCheckFirstCount} CHECK FIRST</strong><small>At most 1 Check first; measured on current scenarios.</small></article>
-        <article className="trial-card"><span>T3 · Human response</span><strong>Not run</strong><small>No human testing has been conducted.</small></article>
+      <div className="trial-cards mb-5 grid grid-cols-1 gap-3 md:grid-cols-3">
+        <article className="trial-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><span className="text-xs font-medium text-slate-500">T1 · Risky payments flagged</span><strong className="font-heading text-xl font-semibold text-slate-950">{summary.riskyFlagged} of {summary.riskyGroundTruthCount}</strong><small className="text-xs leading-relaxed text-slate-500">In-scope: {summary.inScopeRiskyFlagged} of {summary.inScopeRiskyCount} · Baseline: 0 by design</small></article>
+        <article className="trial-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><span className="text-xs font-medium text-slate-500">T2 · Safe payment outcomes</span><strong className="font-heading text-xl font-semibold text-slate-950">{summary.safeRiskyCount} RISKY · {summary.safeCheckFirstCount} CHECK FIRST</strong><small className="text-xs leading-relaxed text-slate-500">At most 1 Check first; measured on current scenarios.</small></article>
+        <article className="trial-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><span className="text-xs font-medium text-slate-500">T3 · Human response</span><strong className="font-heading text-xl font-semibold text-slate-950">Not run</strong><small className="text-xs leading-relaxed text-slate-500">No human testing has been conducted.</small></article>
       </div>
-      <section className="panel table-panel">
+      <section className="panel table-panel rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5">
         <div className="panel-heading"><div><p className="eyebrow">All controlled scenarios</p><h2>What each mode displays</h2></div></div>
         <div className="table-scroll">
           <table>
@@ -39,25 +40,25 @@ export function CompareScreen({ initialScenarioId }: CompareScreenProps) {
                 <td><strong>{result.scenario.id}</strong><span className="cell-secondary">{result.scenario.title}</span></td>
                 <td>Payee details only; no verdict</td>
                 <td><VerdictBadge verdict={result.assessment.verdict} /><span className="cell-secondary">{result.assessment.triggeredRules.length} rule(s)</span></td>
-                <td><button className="small-link-button" type="button" onClick={() => {
+                <td><Button variant="outline" size="sm" className="h-8 border-slate-300 bg-white text-slate-700 hover:bg-slate-50" type="button" onClick={() => {
                   setSelectedId(result.scenario.id);
                   window.location.hash = formatHash({ page: 'compare', scenarioId: result.scenario.id });
-                }}>Compare</button></td>
+                }}>Compare</Button></td>
               </tr>
             ))}</tbody>
           </table>
         </div>
       </section>
       <section className="comparison-panel-grid" aria-label={`Side-by-side comparison for ${selected.scenario.id}`}>
-        <article className="panel comparison-card">
+        <article className="panel comparison-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5">
           <div className="panel-heading"><div><p className="eyebrow">Baseline</p><h2>{selected.scenario.id} · {selected.scenario.title}</h2></div></div>
-          <section className="baseline-view" aria-label="Baseline view">
-            <h2>Baseline view</h2>
+          <section className="baseline-view rounded-xl border border-slate-200 bg-slate-50 p-4" aria-label="Baseline view">
+            <h2 className="mb-3 font-heading text-base font-semibold text-slate-900">Baseline view</h2>
             <PaymentCard payload={parseUpiPayload(selected.scenario.rawPayload)} />
           </section>
-          <p className="muted-copy">Payment details only. No risk verdict or warning is shown.</p>
+          <p className="muted-copy mt-3 text-xs leading-relaxed text-slate-500">Payment details only. No risk verdict or warning is shown.</p>
         </article>
-        <article className="panel comparison-card">
+        <article className="panel comparison-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5">
           <div className="panel-heading"><div><p className="eyebrow">QRShield</p><h2>{selected.scenario.id} · {selected.scenario.title}</h2></div></div>
           <PaymentCard payload={selected.payload} />
           <VerdictPanel assessment={selected.assessment} />
