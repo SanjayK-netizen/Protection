@@ -24,4 +24,16 @@ describe('Phase 3 screen rendering', () => {
       expect(() => renderToStaticMarkup(element)).not.toThrow();
     }
   });
+
+  it('explains history review, filtered export contents, and local deletion', () => {
+    const markup = renderToStaticMarkup(createElement(HistoryScreen));
+
+    expect(markup).toContain('Review, export, or delete your records');
+    expect(markup).toContain('currently visible records only');
+    expect(markup).toContain('participant codes, study mode and labels');
+    expect(markup).toContain('does not contain:</strong> raw QR payloads');
+    expect(markup).toContain('The file is unencrypted');
+    expect(markup).toContain('Delete all local records');
+    expect(markup).toContain('Export 0 visible records');
+  });
 });

@@ -840,9 +840,22 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
 .history-toolbar { grid-template-columns: minmax(160px, 1fr) minmax(130px, 0.5fr) auto; align-items: end; }
 .history-toolbar > .field-label { align-self: end; }
 .history-toolbar > .text-input { margin-top: -0.5rem; }
+.history-privacy-note {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.7rem;
+  background: #101c2c;
+}
+.history-privacy-note h2 { font-size: 1rem; }
+.history-privacy-note p { color: var(--text-secondary); font-size: 0.9rem; }
+.history-privacy-note strong { color: var(--text-primary); }
 .history-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .history-actions .primary-button,
 .history-actions .danger-outline-button { width: auto; min-height: 2.8rem; }
+.history-actions button:disabled { cursor: not-allowed; opacity: 0.55; }
 .danger-outline-button,
 .danger-button {
   padding: 0.65rem 0.9rem;

@@ -32,7 +32,7 @@ export const LIMITATIONS = [
   {
     severity: 'low',
     title: 'History exists only in this browser',
-    detail: 'Local storage can be cleared or blocked. Older research-session records are retained if already saved.',
+    detail: 'History can be reviewed, exported, or deleted from the History screen. CSV exports include decisions, study metadata, and any explanation text, but not raw QR payloads or images. Exports are unencrypted; local storage can be cleared or blocked.',
   },
 ] as const;
 

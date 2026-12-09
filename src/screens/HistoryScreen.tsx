@@ -22,15 +22,17 @@ export function HistoryScreen() {
       setConfirmDelete(true);
       return;
     }
-    clearHistory();
+    const deletedFromStorage = clearHistory();
     setConfirmDelete(false);
-    setMessage('Local history deleted from this browser.');
+    setMessage(deletedFromStorage
+      ? 'All local history was deleted from this browser.'
+      : 'This tab’s in-memory history was cleared, but browser storage could not be cleared or confirmed. Use browser site-data settings to remove any saved records.');
   }
 
   return (
     <section className="workspace-screen">
       <header className="page-header">
-        <div><p className="eyebrow">This browser only</p><h1>History & export</h1><p className="local-data-warning">Local data, not validated results. History may be unavailable if browser storage is blocked.</p></div>
+        <div><p className="eyebrow">This browser only</p><h1>History & export</h1><p className="local-data-warning">History is stored in this browser and is not uploaded. If browser storage is blocked, saved history may be unavailable; use your browser’s site-data settings to remove data that QRShield cannot access.</p></div>
       </header>
       <div className="stat-grid history-stats">
         <article className="stat-card"><span>Total records</span><strong>{records.length}</strong></article>
@@ -38,21 +40,27 @@ export function HistoryScreen() {
         <article className="stat-card"><span>Earlier study records</span><strong>{previousSessionCount}</strong></article>
       </div>
       <section className="panel table-panel">
+        <div className="history-privacy-note">
+          <h2>Review, export, or delete your records</h2>
+          <p>Review saved records in the table below. Export downloads the currently visible records only; search and record-type filters apply. Exporting does not upload data or delete the local copy.</p>
+          <p><strong>The CSV contains:</strong> participant codes, study mode and labels, scenario or record references, decisions, correctness and recommendation-following fields, timestamps, context, consent, verdicts, triggered rule IDs, and any explanation text you entered.</p>
+          <p><strong>The CSV does not contain:</strong> raw QR payloads, decoded payment addresses, camera frames, or uploaded images. The file is unencrypted; review free-text explanations before sharing it.</p>
+        </div>
         <div className="history-toolbar">
-          <label className="field-label" htmlFor="history-search">Filter records</label>
-          <input id="history-search" className="text-input" value={search} onChange={event => setSearch(event.target.value)} placeholder="Payload reference, decision..." />
+          <label className="field-label" htmlFor="history-search">Search records</label>
+          <input id="history-search" className="text-input" value={search} onChange={event => setSearch(event.target.value)} placeholder="Participant code, record ID, decision..." />
           <label className="field-label" htmlFor="history-mode">Record type</label>
           <select id="history-mode" className="text-input" value={filter} onChange={event => setFilter(event.target.value as typeof filter)}>
             <option value="all">All records</option><option value="inspect">QR inspections</option><option value="session">Earlier study records</option>
           </select>
           <div className="history-actions">
-            <button type="button" className="primary-button" onClick={() => downloadHistoryCsv(records)}>Export CSV</button>
+            <button type="button" className="primary-button" disabled={filtered.length === 0} onClick={() => downloadHistoryCsv(filtered)}>Export {filtered.length} visible records</button>
             {!confirmDelete ? (
-              <button type="button" className="danger-outline-button" onClick={deleteAll}>Delete all data</button>
+              <button type="button" className="danger-outline-button" disabled={records.length === 0} onClick={deleteAll}>Delete all local records</button>
             ) : (
               <div className="confirm-delete" role="group" aria-label="Confirm deletion">
-                <p>Delete all {records.length} local records? This cannot be undone.</p>
-                <button type="button" className="danger-button" onClick={deleteAll}>Confirm delete all data</button>
+                <p>Delete all {records.length} local records, including records hidden by filters? This cannot be undone.</p>
+                <button type="button" className="danger-button" onClick={deleteAll}>Confirm delete all records</button>
                 <button type="button" className="secondary-button" onClick={() => setConfirmDelete(false)}>Cancel</button>
               </div>
             )}
@@ -61,7 +69,7 @@ export function HistoryScreen() {
         </div>
         <div className="table-scroll">
           <table>
-            <thead><tr><th>Time</th><th>Record type</th><th>Payload reference</th><th>Decision</th><th>Verdict</th><th>Seconds</th><th>Explanation</th></tr></thead>
+            <thead><tr><th>Time</th><th>Record type</th><th>Scenario / record ID</th><th>Decision</th><th>Verdict</th><th>Seconds</th><th>Explanation</th></tr></thead>
             <tbody>{filtered.map((record, index) => (
               <tr key={`${record.timestamp}-${record.scenario_id}-${index}`}>
                 <td>{record.timestamp}</td>

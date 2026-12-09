@@ -71,7 +71,7 @@ describe('Local history store', () => {
     const storage = new MemoryStorage();
     const store = createHistoryStore(storage);
     store.append(record());
-    store.clear();
+    expect(store.clear()).toBe(true);
     expect(store.getSnapshot()).toEqual([]);
     expect(storage.getItem('qrshield.phase3.history.v1')).toBeNull();
   });
@@ -95,7 +95,7 @@ describe('Local history store', () => {
     expect(store.getSnapshot()).toEqual([]);
     expect(store.append(record())).toBe(true);
     expect(store.getSnapshot()).toHaveLength(1);
-    expect(() => store.clear()).not.toThrow();
+    expect(store.clear()).toBe(false);
     expect(store.getSnapshot()).toEqual([]);
   });
 });

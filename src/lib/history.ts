@@ -186,18 +186,21 @@ export function createHistoryStore(
       notify();
       return true;
     },
-    clear(): void {
+    clear(): boolean {
       snapshot = [];
       memoryRecords.length = 0;
       loaded = true;
+      let persistentClearSucceeded = Boolean(storageAvailable && storage);
       if (storageAvailable && storage) {
         try {
           storage.removeItem(key);
         } catch {
           storageAvailable = false;
+          persistentClearSucceeded = false;
         }
       }
       notify();
+      return persistentClearSucceeded;
     },
   };
 }
@@ -220,6 +223,6 @@ export function getHistoryRecords(): HistoryRecord[] {
   return historyStore.getSnapshot();
 }
 
-export function clearHistory(): void {
-  historyStore.clear();
+export function clearHistory(): boolean {
+  return historyStore.clear();
 }
