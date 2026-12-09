@@ -14,3 +14,5 @@ QRShield applies offline heuristics to QR payload text. It cannot verify the ide
 10. **History exists only in this browser.** The History screen lets you review records, export the currently visible filtered rows, and delete all local records. CSVs contain study metadata, decisions, timestamps, verdict/rule IDs, consent, and any explanation text, but not raw QR payloads or images. CSVs are unencrypted; review free-text before sharing. If browser storage is blocked, use browser site-data settings to remove inaccessible data.
 
 Do not treat QRShield as the sole basis for making a payment. Confirm the recipient and amount independently using a trusted channel.
+11. **Critical: an exact copy of a trusted payee's UPI ID is rated as having no risk indicators (SCEN-10).** The engine cannot tell a swapped QR from the real one when the data is identical. Verify the payee independently.
+12. **Evidence so far covers students only.** Amount limits for employees, shop customers and merchants are assumptions and have not been checked with those users.
