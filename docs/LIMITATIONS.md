@@ -14,7 +14,7 @@ QRShield applies offline heuristics to QR payload text and offers a browser-loca
 10. **Camera QR decoding runs locally via jsQR.** No banking API, payment rail, or live payment verification is integrated.
 11. **History and QR references exist only in this browser.** History can be reviewed, exported, or deleted. QR references can be removed from Inspect. Browser storage may be cleared or blocked; CSV exports are unencrypted.
 
-12. **Critical: an exact copy of a trusted payee's UPI ID is rated as having no risk indicators (SCEN-10).** The risk engine cannot tell a swapped QR from the real one when the data is identical. Verify the payee independently.
+12. **Critical: SCEN-10 still has no risk indicators from the engine.** The local reference comparison can recognize a matching payload only after the genuine QR has first been verified independently and saved as a trusted reference. Without that trusted original, the reference check cannot help; even a match does not distinguish a genuine QR from an exact copy.
 13. **Evidence so far covers students only.** Amount limits for employees, shop customers and merchants are assumptions and have not been checked with those users.
 
 Do not treat QRShield as the sole basis for making a payment. Confirm the recipient and amount independently using a trusted channel.
