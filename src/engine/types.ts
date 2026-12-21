@@ -14,6 +14,7 @@ export interface ParsedUpiPayload {
   tr?: string;
   tid?: string;
   url?: string;
+  embeddedUrlField?: string;
   username?: string;
   handle?: string;
   error?: string;

@@ -7,6 +7,13 @@ import type { ParsedUpiPayload } from './types';
 
 export type { ParsedUpiPayload } from './types';
 
+const MAX_RAW_PAYLOAD_LENGTH = 4096;
+const MAX_FIELD_LENGTH = 256;
+const MAX_URL_LENGTH = 2048;
+const DUPLICATE_CHECK_PARAMETERS = ['pa', 'pn', 'am', 'cu', 'tn', 'mc', 'tr', 'tid', 'url'];
+const EMBEDDED_URL_FIELDS = ['pn', 'tn', 'mc', 'tr', 'tid'] as const;
+const EMBEDDED_URL_PATTERN = /https?:\/\/[^\s"'<>]+|www\.[a-z0-9-]+\.[a-z]{2,}[^\s"'<>]*/i;
+
 const SHORTENED_DOMAINS = new Set([
   'bit.ly',
   'tinyurl.com',
@@ -71,6 +78,16 @@ function validateEmbeddedUrl(value: string): string | undefined {
   return undefined;
 }
 
+function findEmbeddedUrl(
+  params: URLSearchParams,
+): { field: string; url: string } | undefined {
+  for (const field of EMBEDDED_URL_FIELDS) {
+    const match = params.get(field)?.match(EMBEDDED_URL_PATTERN);
+    if (match) return { field, url: match[0] };
+  }
+  return undefined;
+}
+
 /**
  * Parses raw text extracted from a QR code. Never throws on malformed input.
  */
@@ -86,6 +103,19 @@ export function parseUpiPayload(raw: string): ParsedUpiPayload {
   }
 
   const trimmed = raw.trim();
+  if (raw.length > MAX_RAW_PAYLOAD_LENGTH) {
+    const isUpiPay = /^upi:\/\/pay(?:\?|$)/i.test(trimmed);
+    const limitError = `QR payload exceeds the ${MAX_RAW_PAYLOAD_LENGTH}-character limit.`;
+    return {
+      raw,
+      isUpi: isUpiPay,
+      isUrl: false,
+      isShortenedUrl: false,
+      ...(isUpiPay
+        ? { validationErrors: [limitError] }
+        : { error: limitError }),
+    };
+  }
 
   // 1. Explicitly check for upi://collect or other non-pay UPI schemes
   if (/^upi:\/\/collect/i.test(trimmed)) {
@@ -133,14 +163,26 @@ export function parseUpiPayload(raw: string): ParsedUpiPayload {
       const mc = params.get('mc') ?? undefined;
       const tr = params.get('tr') ?? undefined;
       const tid = params.get('tid') ?? undefined;
-      const url = params.get('url') ?? undefined;
+      const explicitUrl = params.get('url') ?? undefined;
+      const extractedUrl = findEmbeddedUrl(params);
+      const url = explicitUrl ?? extractedUrl?.url;
+      const embeddedUrlField = explicitUrl !== undefined ? 'url' : extractedUrl?.field;
       const validationErrors: string[] = [];
 
-      for (const parameter of ['pa', 'am', 'cu', 'url']) {
+      for (const parameter of DUPLICATE_CHECK_PARAMETERS) {
         if (params.getAll(parameter).length > 1) {
           validationErrors.push(`The '${parameter}' parameter is duplicated.`);
         }
       }
+
+      params.forEach((value, parameter) => {
+        const maxLength = parameter === 'url' ? MAX_URL_LENGTH : MAX_FIELD_LENGTH;
+        if (value.length > maxLength) {
+          validationErrors.push(
+            `The '${parameter}' parameter exceeds the ${maxLength}-character limit.`,
+          );
+        }
+      });
 
       if (!pa?.trim()) {
         validationErrors.push('The UPI payment address (pa) is missing.');
@@ -204,6 +246,7 @@ export function parseUpiPayload(raw: string): ParsedUpiPayload {
         tr,
         tid,
         url,
+        embeddedUrlField,
         username,
         handle,
         error: amError,

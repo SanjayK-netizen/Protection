@@ -222,7 +222,7 @@ export function evaluateRisk(
       id: 6,
       code: 'NON_UPI_OR_URL',
       title: 'Embedded External URL',
-      reason: `The UPI payload embeds an external URL ('${payload.url}') that may redirect your payment unexpectedly.`,
+      reason: `The UPI payload embeds an external URL${payload.embeddedUrlField ? ` in the '${payload.embeddedUrlField}' field` : ''} ('${payload.url}') that may redirect your payment unexpectedly.`,
       severity: 'high',
     });
   } else if (payload.validationErrors?.length) {

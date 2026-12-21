@@ -344,6 +344,47 @@ describe('Rule 6 — Web Links, Shortened URLs & Unsupported Schemes', () => {
     expect(r).toBeDefined();
     expect(a.verdict).toBe('Risky');
   });
+
+  it('triggers Rule 6 with the source field for URLs embedded in UPI fields', () => {
+    const cases = [
+      ['pn', 'https://shop.example/pay'],
+      ['tn', 'http://pay.example/checkout'],
+      ['mc', 'www.merchant.example/catalog'],
+      ['tr', 'https://track.example/id'],
+      ['tid', 'www.transaction.example/id'],
+    ];
+
+    for (const [field, url] of cases) {
+      const a = assess(
+        `upi://pay?pa=user@testbank&${field}=${encodeURIComponent(`Shop ${url}`)}`,
+      );
+      const rule = a.triggeredRules.find(item => item.id === 6);
+      expect(rule, `Expected Rule 6 for URL in ${field}`).toBeDefined();
+      expect(rule?.reason).toContain(`'${field}' field`);
+      expect(a.verdict).toBe('Risky');
+    }
+  });
+
+  it('triggers Rule 6 for duplicate supported parameters', () => {
+    const a = assess('upi://pay?pa=user@testbank&tn=Books&tn=Food');
+    const rule = a.triggeredRules.find(item => item.id === 6);
+
+    expect(rule).toBeDefined();
+    expect(rule?.reason).toContain("The 'tn' parameter is duplicated.");
+    expect(a.verdict).toBe('Risky');
+  });
+
+  it('triggers Rule 6 as Risky when payload, field, or URL limits are exceeded', () => {
+    const oversizedPayload = `upi://pay?pa=user@testbank&tn=${'x'.repeat(4096)}`;
+    const oversizedField = `upi://pay?pa=user@testbank&tn=${'x'.repeat(257)}`;
+    const oversizedUrl = `upi://pay?pa=user@testbank&url=https://example.test/${'x'.repeat(2048)}`;
+
+    for (const raw of [oversizedPayload, oversizedField, oversizedUrl]) {
+      const assessment = assess(raw);
+      expect(assessment.triggeredRules.some(rule => rule.id === 6)).toBe(true);
+      expect(assessment.verdict).toBe('Risky');
+    }
+  });
 });
 
 // ---------------------------------------------------------------------------

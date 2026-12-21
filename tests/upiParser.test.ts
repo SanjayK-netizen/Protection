@@ -63,6 +63,67 @@ describe('UPI and QR Payload Parser (upiParser)', () => {
         'The UPI payment address (pa) is missing.'
       );
     });
+
+    it('flags duplicate supported payment parameters', () => {
+      const duplicateParameters = [
+        ['pa', 'shop@testbank', 'other@testbank'],
+        ['pn', 'Shop', 'Store'],
+        ['am', '10', '20'],
+        ['cu', 'INR', 'INR'],
+        ['tn', 'Books', 'Food'],
+        ['mc', '1234', '5678'],
+        ['tr', 'first', 'second'],
+        ['tid', 'first', 'second'],
+        ['url', 'https://first.test', 'https://second.test'],
+      ];
+
+      for (const [parameter, first, second] of duplicateParameters) {
+        const parsed = parseUpiPayload(
+          `upi://pay?pa=shop@testbank&${parameter}=${encodeURIComponent(first)}&${parameter}=${encodeURIComponent(second)}`,
+        );
+        expect(parsed.validationErrors).toContain(`The '${parameter}' parameter is duplicated.`);
+      }
+    });
+
+    it('extracts external URLs from supported descriptive and transaction fields', () => {
+      const cases = [
+        ['pn', 'Campus Shop https://shop.example/pay'],
+        ['tn', 'Use http://pay.example/checkout'],
+        ['mc', 'www.merchant.example/catalog'],
+        ['tr', 'Reference https://track.example/id'],
+        ['tid', 'www.transaction.example/id'],
+      ];
+
+      for (const [field, value] of cases) {
+        const parsed = parseUpiPayload(
+          `upi://pay?pa=shop@testbank&${field}=${encodeURIComponent(value)}`,
+        );
+        expect(parsed.url).toBe(value.match(/https?:\/\/[^\s"'<>]+|www\.[a-z0-9-]+\.[a-z]{2,}[^\s"'<>]*/i)?.[0]);
+        expect(parsed.embeddedUrlField).toBe(field);
+      }
+    });
+
+    it('returns validation errors when raw payloads or fields exceed their limits', () => {
+      const oversizedPayload = parseUpiPayload(
+        `upi://pay?pa=shop@testbank&tn=${'x'.repeat(4096)}`,
+      );
+      const oversizedField = parseUpiPayload(
+        `upi://pay?pa=shop@testbank&tn=${'x'.repeat(257)}`,
+      );
+      const oversizedUrl = parseUpiPayload(
+        `upi://pay?pa=shop@testbank&url=https://example.test/${'x'.repeat(2048)}`,
+      );
+
+      expect(oversizedPayload.validationErrors).toContain(
+        'QR payload exceeds the 4096-character limit.',
+      );
+      expect(oversizedField.validationErrors).toContain(
+        "The 'tn' parameter exceeds the 256-character limit.",
+      );
+      expect(oversizedUrl.validationErrors).toContain(
+        "The 'url' parameter exceeds the 2048-character limit.",
+      );
+    });
   });
 
   describe('parseUpiPayload - Scheme & Amount Error Handling', () => {
