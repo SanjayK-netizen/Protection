@@ -4,8 +4,8 @@ import { evaluateRisk } from '../../engine/riskRules';
 import { parseUpiPayload } from '../../engine/upiParser';
 import { PaymentCard } from '../../components/PaymentCard';
 import { VerdictPanel } from '../../components/VerdictPanel';
-import { TrustedQrRegistryPanel } from '../../components/TrustedQrRegistryPanel';
 import { historyStore, type HistoryRecord } from '../../study/history';
+import { TrustedQrRegistryPanel } from '../../components/TrustedQrRegistryPanel';
 import { CameraScanner } from '../../components/CameraScanner';
 import { Alert, AlertDescription } from '../../components/ui/alert';
 import { Button } from '../../components/ui/button';
@@ -14,6 +14,10 @@ import GradientButton from '../../components/kokonutui/gradient-button';
 import { Camera, ClipboardPaste, Trash2 } from 'lucide-react';
 
 const contexts: UserContext[] = ['student', 'employee', 'shop_customer', 'merchant', 'general'];
+
+interface InspectScreenProps {
+  researchMode?: boolean;
+}
 
 function ruleName(id: number): string {
   return [
@@ -27,7 +31,7 @@ function ruleName(id: number): string {
   ][id - 1];
 }
 
-export function InspectScreen() {
+export function InspectScreen({ researchMode = false }: InspectScreenProps) {
   const [payloadText, setPayloadText] = useState('');
   const [context, setContext] = useState<UserContext>('general');
   const [savedMessage, setSavedMessage] = useState('');
@@ -103,8 +107,8 @@ export function InspectScreen() {
       <header className="page-header">
         <div>
           <p className="eyebrow">Offline payload analysis</p>
-          <h1>Inspect a QR payload</h1>
-          <p>Scan a QR code or paste its contents to check for common risk indicators.</p>
+          <h1>{researchMode ? 'Inspect a QR payload' : 'Check a QR'}</h1>
+          <p>Scan a QR code or paste its contents to check for common warning signs. This check cannot tell whether a code is genuine.</p>
         </div>
         {liveInspection && (
           <div className="live-eval-pill inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-medium text-teal-800" title="Evaluating risk rules in this browser">
@@ -178,21 +182,23 @@ export function InspectScreen() {
 
           <div className="input-meta flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <span>{payloadText.length} / 2000 characters</span>
-            <label className="font-medium text-slate-700" htmlFor="context-select">Context for amount guidance</label>
+            {researchMode && <label className="font-medium text-slate-700" htmlFor="context-select">Context for amount guidance</label>}
           </div>
-          <select
-            id="context-select"
-            className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
-            value={context}
-            onChange={event => {
-              setContext(event.target.value as UserContext);
-              setSavedMessage('');
-            }}
-          >
-            {contexts.map(item => (
-              <option key={item} value={item}>{item.replace('_', ' ')}</option>
-            ))}
-          </select>
+          {researchMode && (
+            <select
+              id="context-select"
+              className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+              value={context}
+              onChange={event => {
+                setContext(event.target.value as UserContext);
+                setSavedMessage('');
+              }}
+            >
+              {contexts.map(item => (
+                <option key={item} value={item}>{item.replace('_', ' ')}</option>
+              ))}
+            </select>
+          )}
         </section>
 
         <section className="panel inspection-result rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5">
@@ -207,7 +213,7 @@ export function InspectScreen() {
           ) : (
             <>
               <PaymentCard payload={liveInspection.payload} />
-              <TrustedQrRegistryPanel rawPayload={liveInspection.payload.raw} />
+              {researchMode && <TrustedQrRegistryPanel rawPayload={liveInspection.payload.raw} />}
               <VerdictPanel assessment={liveInspection.assessment} />
               <section className="rule-table-section my-5">
                 <div className="mb-3 flex items-center justify-between gap-3">
@@ -241,12 +247,14 @@ export function InspectScreen() {
                   </table>
                 </div>
               </section>
-              <div className="save-row mt-4 flex flex-wrap items-center gap-3">
-                <Button type="button" variant="outline" className="h-10 border-slate-300 bg-white px-4 text-slate-700 hover:bg-slate-50" onClick={saveToHistory}>
-                  Save to history
-                </Button>
-                {savedMessage && <span className="text-sm text-slate-600" role="status">{savedMessage}</span>}
-              </div>
+              {researchMode && (
+                <div className="save-row mt-4 flex flex-wrap items-center gap-3">
+                  <Button type="button" variant="outline" className="h-10 border-slate-300 bg-white px-4 text-slate-700 hover:bg-slate-50" onClick={saveToHistory}>
+                    Save to history
+                  </Button>
+                  {savedMessage && <span className="text-sm text-slate-600" role="status">{savedMessage}</span>}
+                </div>
+              )}
             </>
           )}
         </section>

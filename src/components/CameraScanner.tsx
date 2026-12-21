@@ -181,7 +181,7 @@ export function CameraScanner({ isOpen, onClose, onScan }: CameraScannerProps) {
         <header className="scanner-modal-header">
           <div>
             <h2 id="scanner-modal-title">Live QR Camera Scanner</h2>
-            <p>Point your camera at a UPI QR code to scan and verify instantly</p>
+            <p>Point your camera at a QR code to scan and read its contents</p>
           </div>
           <button
             type="button"

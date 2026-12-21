@@ -7,7 +7,7 @@ interface VerdictBadgeProps {
 }
 
 export function verdictLabel(verdict: Verdict): string {
-  if (verdict === NO_RISK_VERDICT_LABEL) return NO_RISK_VERDICT_LABEL;
+  if (verdict === NO_RISK_VERDICT_LABEL) return 'No risk indicators found (this does not mean it is safe)';
   if (verdict === 'Check first') return 'Check first';
   return 'Risky';
 }

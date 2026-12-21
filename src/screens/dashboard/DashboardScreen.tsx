@@ -38,7 +38,7 @@ export function DashboardScreen({ history }: DashboardScreenProps) {
         </p>
         <a
           className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white no-underline shadow-sm transition-colors hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2"
-          href={formatHash({ page: 'inspect' })}
+          href={formatHash({ page: 'research-inspect' })}
         >
           Inspect a QR code
           <ArrowUpRight className="size-4" aria-hidden="true" />

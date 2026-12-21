@@ -42,7 +42,7 @@ export function CompareScreen({ initialScenarioId }: CompareScreenProps) {
                 <td><VerdictBadge verdict={result.assessment.verdict} /><span className="cell-secondary">{result.assessment.triggeredRules.length} rule(s)</span></td>
                 <td><Button variant="outline" size="sm" className="h-8 border-slate-300 bg-white text-slate-700 hover:bg-slate-50" type="button" onClick={() => {
                   setSelectedId(result.scenario.id);
-                  window.location.hash = formatHash({ page: 'compare', scenarioId: result.scenario.id });
+                  window.location.hash = formatHash({ page: 'research-compare', scenarioId: result.scenario.id });
                 }}>Compare</Button></td>
               </tr>
             ))}</tbody>

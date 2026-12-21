@@ -1,40 +1,78 @@
 export type AppRoute =
-  | { page: 'dashboard' }
-  | { page: 'inspect'; scenarioId?: string }
-  | { page: 'compare'; scenarioId?: string }
-  | { page: 'session' }
-  | { page: 'history' };
+  | { page: 'home' }
+  | { page: 'check'; scenarioId?: string }
+  | { page: 'how-it-works' }
+  | { page: 'about' }
+  | { page: 'research-dashboard' }
+  | { page: 'research-inspect'; scenarioId?: string }
+  | { page: 'research-compare'; scenarioId?: string }
+  | { page: 'research-session' }
+  | { page: 'research-history' };
 
-const VALID_PAGES = new Set(['dashboard', 'inspect', 'compare', 'session', 'history']);
+type ResearchPage = Extract<AppRoute, { page: `research-${string}` }>['page'];
+
+const RESEARCH_PAGES: Record<string, ResearchPage> = {
+  dashboard: 'research-dashboard',
+  inspect: 'research-inspect',
+  compare: 'research-compare',
+  session: 'research-session',
+  history: 'research-history',
+};
 
 export function parseHash(hash: string): AppRoute {
   const normalized = hash.startsWith('#') ? hash.slice(1) : hash;
-  const [path = '/dashboard', query = ''] = normalized.split('?');
-  const page = path.replace(/^\/+/, '') || 'dashboard';
-  if (!VALID_PAGES.has(page)) return { page: 'dashboard' };
-  if (page === 'inspect' || page === 'compare') {
+  const [path = '/', query = ''] = normalized.split('?');
+  const segments = path.split('/').filter(Boolean);
+
+  if (segments.length === 0) return { page: 'home' };
+
+  const page = segments[0];
+  if (page === 'check') {
     return {
-      page,
+      page: 'check',
       scenarioId: new URLSearchParams(query).get('scenario') ?? undefined,
     };
   }
-  return { page } as AppRoute;
+  if (page === 'how-it-works') return { page: 'how-it-works' };
+  if (page === 'about') return { page: 'about' };
+
+  const researchPage = page === 'research'
+    ? RESEARCH_PAGES[segments[1] ?? '']
+    : RESEARCH_PAGES[page];
+  if (!researchPage) return { page: 'home' };
+
+  if (researchPage === 'research-inspect' || researchPage === 'research-compare') {
+    return {
+      page: researchPage,
+      scenarioId: new URLSearchParams(query).get('scenario') ?? undefined,
+    };
+  }
+  return { page: researchPage };
 }
 
 export function formatHash(route: AppRoute): string {
-  if (route.page === 'inspect' || route.page === 'compare') {
+  if (route.page === 'check') {
     return route.scenarioId
-      ? `#/${route.page}?scenario=${encodeURIComponent(route.scenarioId)}`
-      : `#/${route.page}`;
+      ? `#/check?scenario=${encodeURIComponent(route.scenarioId)}`
+      : '#/check';
   }
-  return `#/${route.page}`;
+  if (route.page === 'research-inspect' || route.page === 'research-compare') {
+    const page = route.page.replace('research-', '');
+    return route.scenarioId
+      ? `#/research/${page}?scenario=${encodeURIComponent(route.scenarioId)}`
+      : `#/research/${page}`;
+  }
+  if (route.page.startsWith('research-')) {
+    return `#/research/${route.page.replace('research-', '')}`;
+  }
+  return route.page === 'home' ? '#/' : `#/${route.page}`;
 }
 
 export function getHashSnapshot(): string {
-  return typeof window === 'undefined' ? '#/dashboard' : window.location.hash || '#/dashboard';
+  return typeof window === 'undefined' ? '#/' : window.location.hash || '#/';
 }
 
-export const getServerHashSnapshot = (): string => '#/dashboard';
+export const getServerHashSnapshot = (): string => '#/';
 
 export function subscribeToHash(callback: () => void): () => void {
   if (typeof window === 'undefined') return () => undefined;

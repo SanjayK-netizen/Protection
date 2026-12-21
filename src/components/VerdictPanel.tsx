@@ -35,7 +35,7 @@ export function VerdictPanel({ assessment }: VerdictPanelProps) {
             ))}
           </ul>
         ) : (
-          <p className="text-sm leading-relaxed text-slate-700">No warning indicators were found in this check.</p>
+          <p className="text-sm leading-relaxed text-slate-700">No risk indicators found (this does not mean it is safe).</p>
         )}
       </div>
       <p className="recommended-check mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-white/80 p-3 text-sm leading-relaxed text-slate-800">
@@ -43,7 +43,7 @@ export function VerdictPanel({ assessment }: VerdictPanelProps) {
         <span><strong className="font-semibold text-slate-950">Recommended check:</strong> {assessment.recommendedCheck}</span>
       </p>
       <p className="muted-copy mt-3 text-xs leading-relaxed text-slate-600">
-        This result is a risk-pattern check only. It cannot confirm that a QR code is original or prove that it is fake.
+        This result only checks for common risk patterns. It cannot tell whether a QR code is genuine.
       </p>
     </section>
   );

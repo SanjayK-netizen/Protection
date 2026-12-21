@@ -11,7 +11,7 @@ import { TestSessionScreen } from '../src/screens/session/TestSessionScreen';
 describe('Phase 3 screen rendering', () => {
   it('renders every screen without errors, including the history external-store server snapshot', () => {
     const elements = [
-      createElement(AppNavigation, { route: { page: 'dashboard' } }),
+      createElement(AppNavigation, { route: { page: 'home' } }),
       createElement(DashboardScreen, { history: [] }),
       createElement(InspectScreen),
       createElement(CompareScreen, { initialScenarioId: 'SCEN-10' }),

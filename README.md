@@ -1,8 +1,17 @@
 # QRShield (Protection)
 
-QRShield reads the contents of a QR code, checks payment details for common risk patterns, and offers a local demo comparison against QR references saved in this browser. The demo does not authenticate who registered a reference or connect to a merchant or bank, so it cannot independently determine whether an unregistered QR is fake.
+QRShield is a student innovation research prototype with a simple public product site and an on-device QR content checker. It flags common warning signs but cannot tell whether a code is genuine.
 
-The Inspect screen includes live camera scanning and an image upload fallback; QR decoding runs locally in the browser. The app does not make payments, verify payments with a bank or merchant, or send inspection data to a server.
+The Check a QR page includes live camera scanning and an image upload fallback; QR decoding runs locally in the browser. The app does not make payments, connect to a bank or merchant, or send QR contents to a server.
+
+## Site routes
+
+- **Home:** `#/`
+- **Check a QR:** `#/check`
+- **How it works:** `#/how-it-works`
+- **About:** `#/about`
+
+Research screens are not linked from the public site. They remain available directly at `#/research/dashboard`, `#/research/inspect`, `#/research/compare`, `#/research/session`, and `#/research/history`.
 
 ## Run it
 
@@ -26,7 +35,7 @@ npm test
 npm run build
 ```
 
-The automated suite has 121 tests in 13 files, including a labeled synthetic QR-payload regression corpus and tests for local reference comparison. Corpus metrics are not real-world performance estimates; see [Known limitations](docs/LIMITATIONS.md). The production build runs TypeScript checks and Vite. After building, preview the production output with:
+The automated suite has 123 tests in 13 files, including a labeled synthetic QR-payload regression corpus and tests for local reference comparison. Corpus metrics are not real-world performance estimates; see [Known limitations](docs/LIMITATIONS.md). The production build runs TypeScript checks and Vite. After building, preview the production output with:
 
 ```bash
 npm run preview

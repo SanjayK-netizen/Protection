@@ -15,7 +15,7 @@ import { parseUpiPayload } from '../src/engine/upiParser';
 describe('QRShield screens', () => {
   it('renders the active app screens', () => {
     const elements = [
-      createElement(AppNavigation, { route: { page: 'dashboard' } }),
+      createElement(AppNavigation, { route: { page: 'home' } }),
       createElement(DashboardScreen, { history: [] }),
       createElement(InspectScreen),
       createElement(CompareScreen),
@@ -27,10 +27,15 @@ describe('QRShield screens', () => {
     }
   });
 
-  it('exposes Compare and Test session navigation', () => {
-    const nav = renderToStaticMarkup(createElement(AppNavigation, { route: { page: 'dashboard' } }));
-    expect(nav).toContain('Test session');
-    expect(nav).toContain('Compare modes');
+  it('exposes only the public navigation pages', () => {
+    const nav = renderToStaticMarkup(createElement(AppNavigation, { route: { page: 'home' } }));
+    expect(nav).toContain('Home');
+    expect(nav).toContain('Check a QR');
+    expect(nav).toContain('How it works');
+    expect(nav).toContain('About');
+    expect(nav).not.toContain('Compare modes');
+    expect(nav).not.toContain('Test session');
+    expect(nav).not.toContain('History');
   });
 
   it('labels clean results as unverified and explains the authenticity limit', () => {
@@ -41,12 +46,12 @@ describe('QRShield screens', () => {
     );
     const markup = renderToStaticMarkup(createElement(VerdictPanel, { assessment }));
 
-    expect(markup).toContain('No indicators detected');
+    expect(markup).toContain('No risk indicators found (this does not mean it is safe)');
     expect(markup).not.toContain('SAFE');
     expect(markup).toContain(
       'Before paying, confirm the recipient and amount independently through a trusted channel.'
     );
-    expect(markup).toContain('cannot confirm that a QR code is original');
+    expect(markup).toContain('cannot tell whether a QR code is genuine');
   });
 
   it('renders a separate local registered-QR comparison panel', () => {

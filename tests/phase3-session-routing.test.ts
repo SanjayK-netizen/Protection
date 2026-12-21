@@ -57,10 +57,10 @@ describe('Decision scoring and route parsing', () => {
     expect(record.consent_given).toBe(true);
   });
 
-  it('round-trips supported hash routes and defaults unknown routes to dashboard', () => {
-    expect(parseHash('#/inspect?scenario=SCEN-05')).toEqual({ page: 'inspect', scenarioId: 'SCEN-05' });
-    expect(parseHash(formatHash({ page: 'compare', scenarioId: 'SCEN-10' })))
-      .toEqual({ page: 'compare', scenarioId: 'SCEN-10' });
-    expect(parseHash('#/unknown')).toEqual({ page: 'dashboard' });
+  it('round-trips research hash routes and defaults unknown routes to home', () => {
+    expect(parseHash('#/research/inspect?scenario=SCEN-05')).toEqual({ page: 'research-inspect', scenarioId: 'SCEN-05' });
+    expect(parseHash(formatHash({ page: 'research-compare', scenarioId: 'SCEN-10' })))
+      .toEqual({ page: 'research-compare', scenarioId: 'SCEN-10' });
+    expect(parseHash('#/unknown')).toEqual({ page: 'home' });
   });
 });
