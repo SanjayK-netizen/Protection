@@ -16,5 +16,6 @@ QRShield applies offline heuristics to QR payload text and offers a browser-loca
 
 12. **Critical: SCEN-10 still has no risk indicators from the engine.** The local reference comparison can recognize a matching payload only after the genuine QR has first been verified independently and saved as a trusted reference. Without that trusted original, the reference check cannot help; even a match does not distinguish a genuine QR from an exact copy.
 13. **Evidence so far covers students only.** Amount limits for employees, shop customers and merchants are assumptions and have not been checked with those users.
+14. Payloads whose payee name or note contain a web link are flagged as Risky, so a genuine merchant whose name includes a web address may be flagged.
 
 Do not treat QRShield as the sole basis for making a payment. Confirm the recipient and amount independently using a trusted channel.

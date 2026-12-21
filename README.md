@@ -1,4 +1,4 @@
-# QRShield (Protector)
+# QRShield (Protection)
 
 QRShield reads the contents of a QR code, checks payment details for common risk patterns, and offers a local demo comparison against QR references saved in this browser. The demo does not authenticate who registered a reference or connect to a merchant or bank, so it cannot independently determine whether an unregistered QR is fake.
 
@@ -11,7 +11,7 @@ Requires Node.js 18 or newer.
 Run commands from the repository root, the folder containing `package.json`. If your terminal is in the parent folder (`D:\QR Sheild`), first enter the project folder:
 
 ```powershell
-Set-Location .\Protector
+Set-Location .\Protection
 ```
 
 ```bash
@@ -26,7 +26,7 @@ npm test
 npm run build
 ```
 
-The automated suite includes a labeled synthetic QR-payload regression corpus and tests for local reference comparison. Corpus metrics are not real-world performance estimates; see [Known limitations](docs/LIMITATIONS.md). The production build runs TypeScript checks and Vite. After building, preview the production output with:
+The automated suite has 121 tests in 13 files, including a labeled synthetic QR-payload regression corpus and tests for local reference comparison. Corpus metrics are not real-world performance estimates; see [Known limitations](docs/LIMITATIONS.md). The production build runs TypeScript checks and Vite. After building, preview the production output with:
 
 ```bash
 npm run preview
